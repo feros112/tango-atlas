@@ -11,12 +11,12 @@ const referenceSchema = z.object({
 
 export async function GET(
     req: Request,
-    { params }: { params: Promise<{ id: string }> }
+    { params }: { params: Promise<{ userId: string }> }
 ) {
     try {
-        const { id } = await params;
+        const { userId } = await params;
         const references = await prisma.reference.findMany({
-            where: { toId: id },
+            where: { toId: userId },
             include: {
                 fromProfile: {
                     include: {
@@ -37,7 +37,7 @@ export async function GET(
 
 export async function POST(
     req: Request,
-    { params }: { params: Promise<{ id: string }> }
+    { params }: { params: Promise<{ userId: string }> }
 ) {
     try {
         const session = await auth();
@@ -45,9 +45,9 @@ export async function POST(
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const { id } = await params; // Targeted user id
+        const { userId } = await params; // Targeted user id
 
-        if (session.user.id === id) {
+        if (session.user.id === userId) {
             return NextResponse.json({ error: "No puedes darte una referencia a ti mismo." }, { status: 400 });
         }
 
@@ -57,7 +57,7 @@ export async function POST(
         const reference = await prisma.reference.create({
             data: {
                 fromId: session.user.id,
-                toId: id,
+                toId: userId,
                 content: data.content,
                 tags: data.tags?.join(",") || "",
                 rating: data.rating,
