@@ -1,5 +1,5 @@
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -10,9 +10,8 @@ generator client {
 // =========================================
 // 1) ENUMS
 // =========================================
-
-// SQLite does not support Enums, we will use Strings in models.
-// Enums removed.
+// PostgreSQL supports Enums. We could convert these back, but keeping as Strings
+// for now keeps the app logic compatible and simple.
 
 // =========================================
 // 2) TABLAS BASE: PAÍSES / CIUDADES
@@ -122,7 +121,7 @@ model AuditLog {
   action      String
   entityType  String   @map("entity_type")
   entityId    String?  @map("entity_id")
-  metadata    String   @default("{}") // JSON as String for SQLite
+  metadata    Json     @default("{}") // Native JSON for PostgreSQL
   createdAt   DateTime @default(now()) @map("created_at")
 
   @@index([actorId])
@@ -546,7 +545,7 @@ model Notification {
   type      String   // e.g., "BOOKING_UPDATE", "MATCH_REQUEST", etc.
   title     String
   content   String
-  metadata  String   @default("{}")
+  metadata  Json     @default("{}")
   read      Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at")
 
