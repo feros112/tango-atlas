@@ -36,7 +36,7 @@ export async function GET(req: Request) {
             prisma.event.findMany({
                 where: {
                     title: { contains: query, mode: "insensitive" },
-                    isActive: true
+                    status: "PUBLISHED"
                 },
                 select: {
                     id: true,
