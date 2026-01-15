@@ -75,7 +75,7 @@ export async function GET(req: Request) {
                 where: { userId },
                 orderBy: { createdAt: "desc" }
             }),
-            prisma.trip.findMany({
+            prisma.tripPlan.findMany({
                 where: { userId }
             })
         ]);
@@ -93,7 +93,7 @@ export async function GET(req: Request) {
             })),
             messages: messages.map(msg => ({
                 id: msg.id,
-                content: msg.content,
+                body: msg.body,
                 sentAt: msg.createdAt,
                 sentBy: msg.senderId === userId ? "You" : "Other",
                 read: msg.read

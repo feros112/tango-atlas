@@ -53,7 +53,7 @@ export async function POST(req: Request) {
         await prisma.message.updateMany({
             where: { senderId: session.user.id },
             data: {
-                content: "[Message from deleted user]"
+                body: "[Message from deleted user]"
             }
         });
 
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
             where: { userId: session.user.id }
         });
 
-        await prisma.trip.deleteMany({
+        await prisma.tripPlan.deleteMany({
             where: { userId: session.user.id }
         });
 
