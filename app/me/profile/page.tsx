@@ -45,7 +45,7 @@ export default async function MyProfilePage() {
         where: {
             OR: [
                 { requesterId: session.user.id },
-                { addresseeId: session.user.id }
+                { receiverId: session.user.id }
             ],
             status: "ACCEPTED"
         }
@@ -121,8 +121,8 @@ export default async function MyProfilePage() {
                                         <Star
                                             key={i}
                                             className={`w-4 h-4 ${i < (profile.level === "BEGINNER" ? 1 : profile.level === "INTERMEDIATE" ? 3 : 5)
-                                                    ? "fill-gold text-gold"
-                                                    : "text-gray-700"
+                                                ? "fill-gold text-gold"
+                                                : "text-gray-700"
                                                 }`}
                                         />
                                     ))}
