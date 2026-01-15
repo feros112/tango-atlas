@@ -94,6 +94,8 @@ export async function POST(req: Request) {
             data: {
                 action: "ACCOUNT_DELETION_REQUESTED",
                 actorId: session.user.id,
+                entityType: "USER",
+                entityId: session.user.id,
                 metadata: {
                     deletionDate: deletionDate.toISOString(),
                     ip: req.headers.get("x-forwarded-for") || "unknown"
