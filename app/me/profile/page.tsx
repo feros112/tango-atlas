@@ -82,7 +82,7 @@ export default async function MyProfilePage() {
                                 <h2 className="text-2xl font-serif text-white mb-2">{profile.user.name}</h2>
                                 <div className="flex items-center gap-2 text-gray-400 mb-2">
                                     <MapPin className="w-4 h-4 text-gold" />
-                                    <span>{profile.city?.name}, {profile.city?.country.name}</span>
+                                    <span>{profile.city?.name || "Sin ciudad"}, {profile.city?.country?.name || "Sin país"}</span>
                                 </div>
                                 <div className="flex items-center gap-4 text-sm text-gray-500">
                                     <div className="flex items-center gap-1">
@@ -145,12 +145,12 @@ export default async function MyProfilePage() {
                             <div>
                                 <h3 className="text-sm font-medium text-gray-400 mb-3">Estilos</h3>
                                 <div className="flex flex-wrap gap-2">
-                                    {profile.styles.map((style) => (
+                                    {profile.styles.split(",").map((style: string) => (
                                         <span
-                                            key={style}
+                                            key={style.trim()}
                                             className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300"
                                         >
-                                            {style}
+                                            {style.trim()}
                                         </span>
                                     ))}
                                 </div>
