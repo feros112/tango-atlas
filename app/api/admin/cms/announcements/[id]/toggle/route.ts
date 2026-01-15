@@ -16,7 +16,7 @@ export async function PATCH(
 
     try {
         const currentAnnouncement = await prisma.announcement.findUnique({
-            where: { id: params.id },
+            where: { id },
             select: { isActive: true }
         })
 
@@ -25,7 +25,7 @@ export async function PATCH(
         }
 
         const announcement = await prisma.announcement.update({
-            where: { id: params.id },
+            where: { id },
             data: { isActive: !currentAnnouncement.isActive },
             include: {
                 creator: {

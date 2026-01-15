@@ -17,7 +17,7 @@ export async function PATCH(
     try {
         // Get current banner
         const currentBanner = await prisma.banner.findUnique({
-            where: { id: params.id },
+            where: { id },
             select: { isActive: true }
         })
 
@@ -27,7 +27,7 @@ export async function PATCH(
 
         // Toggle the status
         const banner = await prisma.banner.update({
-            where: { id: params.id },
+            where: { id },
             data: { isActive: !currentBanner.isActive },
             include: {
                 creator: {
