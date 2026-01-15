@@ -93,7 +93,7 @@ export async function POST(req: Request) {
         await prisma.auditLog.create({
             data: {
                 action: "ACCOUNT_DELETION_REQUESTED",
-                userId: session.user.id,
+                actorId: session.user.id,
                 metadata: {
                     deletionDate: deletionDate.toISOString(),
                     ip: req.headers.get("x-forwarded-for") || "unknown"

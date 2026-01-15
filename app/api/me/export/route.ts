@@ -63,7 +63,8 @@ export async function GET(req: Request) {
                 orderBy: { createdAt: "asc" }
             }),
             prisma.event.findMany({
-                where: { organizerId: userId }
+                where: { organizerId: userId },
+                include: { venue: true, city: true, country: true }
             }),
             prisma.service.findMany({
                 where: { userId }
@@ -76,7 +77,8 @@ export async function GET(req: Request) {
                 orderBy: { createdAt: "desc" }
             }),
             prisma.tripPlan.findMany({
-                where: { userId }
+                where: { userId },
+                include: { city: true, country: true }
             })
         ]);
 
@@ -102,7 +104,8 @@ export async function GET(req: Request) {
                 id: event.id,
                 title: event.title,
                 description: event.description,
-                location: event.location,
+                venue: event.venue?.name,
+                city: event.city?.name,
                 startsAt: event.startsAt,
                 createdAt: event.createdAt,
                 status: event.status
@@ -125,11 +128,10 @@ export async function GET(req: Request) {
             })),
             trips: trips.map(trip => ({
                 id: trip.id,
-                city: trip.city,
-                country: trip.country,
+                city: trip.city?.name,
+                country: trip.country?.name,
                 startDate: trip.startDate,
                 endDate: trip.endDate,
-                purpose: trip.purpose,
                 createdAt: trip.createdAt
             }))
         };
