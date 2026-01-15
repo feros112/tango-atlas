@@ -4,8 +4,9 @@ import { NextResponse } from "next/server";
 
 export async function PATCH(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     try {
         const session = await auth();
         if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -19,7 +20,7 @@ export async function PATCH(
 
         // Find booking and ensure the current user is the provider
         const booking = await prisma.booking.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: { service: true }
         });
 
@@ -29,7 +30,7 @@ export async function PATCH(
         }
 
         const updated = await prisma.booking.update({
-            where: { id: params.id },
+            where: { id },
             data: { status }
         });
 
@@ -41,7 +42,7 @@ export async function PATCH(
                     type: "BOOKING_UPDATE",
                     title: status === "CONFIRMED" ? "¡Reserva Confirmada!" : "Reserva Rechazada",
                     content: `Tu reserva para "${booking.service.title}" ha sido ${status === "CONFIRMED" ? "confirmada" : "rechazada"} por el profesional.`,
-                    metadata: { bookingId: params.id, serviceId: booking.serviceId }
+                    metadata: { bookingId: id, serviceId: booking.serviceId }
                 }
             });
         } catch (notifyError) {

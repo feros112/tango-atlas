@@ -5,8 +5,9 @@ import { NextResponse } from "next/server"
 // PATCH /api/admin/cms/banners/[id]/toggle - Toggle banner active status
 export async function PATCH(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {

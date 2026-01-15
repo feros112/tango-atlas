@@ -20,8 +20,9 @@ const bannerUpdateSchema = z.object({
 // GET /api/admin/cms/banners/[id] - Get single banner
 export async function GET(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -30,7 +31,7 @@ export async function GET(
 
     try {
         const banner = await prisma.banner.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: {
                 creator: {
                     select: {
@@ -55,8 +56,9 @@ export async function GET(
 // PATCH /api/admin/cms/banners/[id] - Update banner
 export async function PATCH(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -76,7 +78,7 @@ export async function PATCH(
         }
 
         const banner = await prisma.banner.update({
-            where: { id: params.id },
+            where: { id },
             data: updateData,
             include: {
                 creator: {
@@ -101,8 +103,9 @@ export async function PATCH(
 // DELETE /api/admin/cms/banners/[id] - Delete banner
 export async function DELETE(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -111,7 +114,7 @@ export async function DELETE(
 
     try {
         await prisma.banner.delete({
-            where: { id: params.id }
+            where: { id }
         })
 
         return NextResponse.json({ message: "Banner deleted successfully" })

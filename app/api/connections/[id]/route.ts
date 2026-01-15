@@ -9,8 +9,9 @@ const updateSchema = z.object({
 
 export async function PATCH(
     req: Request,
-    { params }: { params: Promise<{ id: string }> } // Params is a Promise in Next 15
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     try {
         const session = await auth();
         if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

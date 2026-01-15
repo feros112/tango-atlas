@@ -3,11 +3,12 @@ import { NextResponse } from "next/server";
 
 export async function GET(
     req: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     try {
         const service = await prisma.service.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: {
                 user: {
                     select: {

@@ -18,8 +18,9 @@ const announcementUpdateSchema = z.object({
 // GET /api/admin/cms/announcements/[id]
 export async function GET(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -28,7 +29,7 @@ export async function GET(
 
     try {
         const announcement = await prisma.announcement.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: {
                 creator: {
                     select: {
@@ -53,8 +54,9 @@ export async function GET(
 // PATCH /api/admin/cms/announcements/[id]
 export async function PATCH(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -74,7 +76,7 @@ export async function PATCH(
         }
 
         const announcement = await prisma.announcement.update({
-            where: { id: params.id },
+            where: { id },
             data: updateData,
             include: {
                 creator: {
@@ -99,8 +101,9 @@ export async function PATCH(
 // DELETE /api/admin/cms/announcements/[id]
 export async function DELETE(
     request: Request,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await params
     const session = await auth()
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -109,7 +112,7 @@ export async function DELETE(
 
     try {
         await prisma.announcement.delete({
-            where: { id: params.id }
+            where: { id }
         })
 
         return NextResponse.json({ message: "Announcement deleted successfully" })
