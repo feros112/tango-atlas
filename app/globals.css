@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-destructive: var(--destructive);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* TangoAtlas Custom Tokens */
+  --color-gold: var(--gold);
+  --color-charcoal: var(--charcoal);
+  --color-burgundy: var(--burgundy);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand Colors */
+  --gold: #C5A059;
+  --charcoal: #121212;
+  --burgundy: #5D001E;
+
+  /* Force Dark Mode aesthetic by default as per Branding */
+  --background: var(--charcoal);
+  --foreground: #E0E0E0;
+  /* Off-white */
+
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
+
+  --popover: #1A1A1A;
+  --popover-foreground: #FFFFFF;
+
+  --primary: var(--burgundy);
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #2C2C2C;
+  /* Deep Grey */
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #1E1E1E;
+  --muted-foreground: #A0A0A0;
+
+  --accent: var(--gold);
+  --accent-foreground: #000000;
+
+  --destructive: #7F1D1D;
+  --border: #2C2C2C;
+  --input: #2C2C2C;
+  --ring: var(--gold);
+}
+
+/* Optional Light Mode (Future Support, currently matching Dark for identity) */
+.light {
+  /* ... potentially inverted colors if needed later */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
