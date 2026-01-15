@@ -78,7 +78,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ announcement }, { status: 201 })
     } catch (error) {
         if (error instanceof z.ZodError) {
-            return NextResponse.json({ error: "Validation error", details: error.errors }, { status: 400 })
+            return NextResponse.json({ error: "Validation error", details: error.issues }, { status: 400 })
         }
         console.error("Error creating announcement:", error)
         return NextResponse.json({ error: "Failed to create announcement" }, { status: 500 })

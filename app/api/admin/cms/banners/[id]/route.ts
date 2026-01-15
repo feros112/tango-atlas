@@ -93,7 +93,7 @@ export async function PATCH(
         return NextResponse.json({ banner })
     } catch (error) {
         if (error instanceof z.ZodError) {
-            return NextResponse.json({ error: "Validation error", details: error.errors }, { status: 400 })
+            return NextResponse.json({ error: "Validation error", details: error.issues }, { status: 400 })
         }
         console.error("Error updating banner:", error)
         return NextResponse.json({ error: "Failed to update banner" }, { status: 500 })
