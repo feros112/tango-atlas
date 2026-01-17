@@ -4,11 +4,47 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Check, Gem, ShieldCheck, Sparkles, Zap, Users, BarChart3, Star, Globe, Heart } from "lucide-react"
+import { Check, Gem, ShieldCheck, Sparkles, Zap, Users, BarChart3, Star, Globe, Heart, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
+import { useState } from "react"
+import { useToast } from "@/components/ui/toast-provider"
+import { useRouter } from "next/navigation"
+
+const TANGO_PRO_PRICE_ID = process.env.NEXT_PUBLIC_STRIPE_PRICE_ID || "price_H5ggYJD9b9";
 
 export default function PricingPage() {
+    const [loading, setLoading] = useState(false);
+    const { showToast } = useToast();
+    const router = useRouter();
+
+    const handleSubscribe = async (priceId: string) => {
+        try {
+            setLoading(true);
+            const response = await fetch("/api/stripe/checkout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ priceId }),
+            });
+
+            if (response.status === 401) {
+                showToast("error", "Debes iniciar sesión para suscribirte.");
+                router.push("/login?callbackUrl=/pricing");
+                return;
+            }
+
+            if (!response.ok) throw new Error("Error initiating checkout");
+
+            const data = await response.json();
+            window.location.href = data.url; // Redirect to Stripe
+        } catch (error) {
+            console.error(error);
+            showToast("error", "No se pudo iniciar el proceso de pago.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <div className="min-h-screen bg-charcoal flex flex-col pt-16">
             <Navbar />
@@ -147,7 +183,13 @@ export default function PricingPage() {
                                     <span>Prioridad en solicitudes de conexión</span>
                                 </li>
                             </ul>
-                            <Button variant="gold" className="w-full font-bold shadow-xl shadow-gold/10 py-6">
+                            <Button
+                                onClick={() => handleSubscribe(TANGO_PRO_PRICE_ID)}
+                                disabled={loading}
+                                variant="gold"
+                                className="w-full font-bold shadow-xl shadow-gold/10 py-6"
+                            >
+                                {loading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
                                 Suscribirme a Tango Pro
                             </Button>
                         </CardContent>
@@ -204,8 +246,8 @@ export default function PricingPage() {
                 {/* Cultural Note */}
                 <div className="max-w-2xl mx-auto bg-white/5 border border-white/5 rounded-2xl p-8 text-center space-y-3">
                     <p className="text-sm text-gray-400 italic">
-                        "TangoAtlas no vende encuentros románticos.<br />
-                        Vendemos organización, visibilidad y comunidad."
+                        &quot;TangoAtlas no vende encuentros románticos.<br />
+                        Vendemos organización, visibilidad y comunidad.&quot;
                     </p>
                     <p className="text-xs text-gray-600">
                         Preservamos los valores del tango social: respeto, conexión y cultura.

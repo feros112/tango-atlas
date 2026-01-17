@@ -42,7 +42,7 @@ export async function PATCH(
                     type: "BOOKING_UPDATE",
                     title: status === "CONFIRMED" ? "¡Reserva Confirmada!" : "Reserva Rechazada",
                     content: `Tu reserva para "${booking.service.title}" ha sido ${status === "CONFIRMED" ? "confirmada" : "rechazada"} por el profesional.`,
-                    metadata: { bookingId: id, serviceId: booking.serviceId }
+                    metadata: JSON.stringify({ bookingId: id, serviceId: booking.serviceId })
                 }
             });
         } catch (notifyError) {

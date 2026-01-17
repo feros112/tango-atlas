@@ -37,7 +37,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ userId
                 action: `VERIFICATION_${action}`,
                 entityType: "TangoProfile",
                 entityId: userId,
-                metadata: { reason: reason || "No reason provided", newStatus }
+                metadata: JSON.stringify({ reason: reason || "No reason provided", newStatus })
             }
         });
 
@@ -51,7 +51,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ userId
                     content: action === "APPROVE"
                         ? "Tu solicitud de verificación profesional ha sido aprobada. Ahora tienes el badge de 'Tango Professional'."
                         : `Tu solicitud de verificación profesional ha sido rechazada. ${reason ? `Razón: ${reason}` : "Por favor, revisa tu información y vuelve a intentarlo."}`,
-                    metadata: { action, reason }
+                    metadata: JSON.stringify({ action, reason })
                 }
             });
         } catch (notifyError) {

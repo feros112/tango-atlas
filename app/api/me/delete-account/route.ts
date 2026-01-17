@@ -96,10 +96,10 @@ export async function POST(req: Request) {
                 actorId: session.user.id,
                 entityType: "USER",
                 entityId: session.user.id,
-                metadata: {
+                metadata: JSON.stringify({
                     deletionDate: deletionDate.toISOString(),
                     ip: req.headers.get("x-forwarded-for") || "unknown"
-                }
+                })
             }
         });
 

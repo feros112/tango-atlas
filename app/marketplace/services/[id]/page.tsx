@@ -19,15 +19,19 @@ import {
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { optimizeUrl } from "@/lib/cloudinary"
-import { cn } from "@/lib/utils"
+import { useToast } from "@/components/ui/toast-provider"
+import { PaymentModal } from "@/components/marketplace/payment-modal"
 
 export default function ServiceDetailPage({ params }: { params: { id: string } }) {
     const router = useRouter()
+    const { showToast } = useToast()
     const [service, setService] = useState<any>(null)
     const [loading, setLoading] = useState(true)
     const [bookingLoading, setBookingLoading] = useState(false)
     const [bookingSuccess, setBookingSuccess] = useState(false)
     const [selectedDate, setSelectedDate] = useState<string>("")
+    const [clientSecret, setClientSecret] = useState<string>("")
+    const [isPaymentOpen, setIsPaymentOpen] = useState(false)
 
     useEffect(() => {
         fetchService()
@@ -48,25 +52,64 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
     }
 
     const handleBooking = async () => {
+        if (!selectedDate) {
+            showToast("error", "Por favor selecciona una fecha probable")
+            return
+        }
+
         setBookingLoading(true)
         try {
+            // 1. Create Booking (PENDING)
             const res = await fetch("/api/marketplace/bookings", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     serviceId: params.id,
-                    scheduledAt: selectedDate ? new Date(selectedDate).toISOString() : undefined
+                    scheduledAt: new Date(selectedDate).toISOString()
                 })
             })
 
-            if (res.ok) {
+            if (!res.ok) throw new Error("Error creating booking")
+            const booking = await res.json()
+
+            // 2. If Service has Price, initiate Payment
+            if (service.price && service.price > 0) {
+                const paymentRes = await fetch("/api/stripe/payment-intent", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ bookingId: booking.id })
+                })
+
+                if (!paymentRes.ok) {
+                    const err = await paymentRes.text()
+                    if (paymentRes.status === 400 && err.includes("payments")) {
+                        showToast("warning", "El profesional aún no ha configurado sus pagos. Se envió la solicitud pero no se cobró.")
+                        setBookingSuccess(true)
+                        return
+                    }
+                    throw new Error("Error initiating payment")
+                }
+
+                const { clientSecret } = await paymentRes.json()
+                setClientSecret(clientSecret)
+                setIsPaymentOpen(true)
+            } else {
+                // Free service or request for quote
                 setBookingSuccess(true)
             }
+
         } catch (error) {
             console.error("Booking error:", error)
+            showToast("error", "No se pudo procesar la reserva")
         } finally {
             setBookingLoading(false)
         }
+    }
+
+    const handlePaymentSuccess = () => {
+        setIsPaymentOpen(false)
+        setBookingSuccess(true)
+        showToast("success", "¡Pago exitoso y reserva confirmada!")
     }
 
     if (loading) {
@@ -96,29 +139,19 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
 
             <main className="flex-1 container mx-auto px-4 py-8">
                 <div className="max-w-6xl mx-auto">
-
-                    {/* Breadcrumbs / Back */}
                     <Link href="/marketplace" className="inline-flex items-center gap-2 text-xs text-gray-500 hover:text-white transition-colors mb-8 group">
                         <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                         Volver al catálogo
                     </Link>
 
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
-                        {/* Left Content (Info) */}
                         <div className="lg:col-span-2 space-y-8">
-
-                            {/* Hero Section */}
                             <div className="space-y-6">
                                 <div className="flex flex-wrap gap-2">
                                     <Badge variant="gold" className="uppercase text-[10px] tracking-widest px-3 py-1">{service.category}</Badge>
                                     {provider.subscriptionTier === "PRO" && <Badge className="bg-gold text-charcoal border-none uppercase text-[10px] font-black px-3 py-1 tracking-tighter">PRO</Badge>}
                                 </div>
-
-                                <h1 className="text-4xl md:text-5xl font-serif text-white leading-tight">
-                                    {service.title}
-                                </h1>
-
+                                <h1 className="text-4xl md:text-5xl font-serif text-white leading-tight">{service.title}</h1>
                                 <div className="flex items-center gap-4 py-4 border-y border-white/5">
                                     <div className="w-12 h-12 rounded-full overflow-hidden bg-secondary">
                                         {provider.image && <img src={optimizeUrl(provider.image, { width: 100, height: 100 })} className="w-full h-full object-cover" />}
@@ -135,16 +168,12 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                                     </Button>
                                 </div>
                             </div>
-
-                            {/* Description */}
                             <div className="prose prose-invert max-w-none">
                                 <h3 className="text-lg font-serif text-gold mb-4">Acerca de este servicio</h3>
                                 <p className="text-gray-400 whitespace-pre-wrap leading-relaxed">
                                     {service.description || "No hay descripción detallada disponible para este servicio."}
                                 </p>
                             </div>
-
-                            {/* Additional Info Grid */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="bg-secondary/10 p-4 rounded-2xl border border-white/5 flex items-start gap-3">
                                     <MapPin className="w-5 h-5 text-gold mt-1" />
@@ -161,13 +190,10 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                                     </div>
                                 </div>
                             </div>
-
                         </div>
 
-                        {/* Right Sidebar (Booking) */}
                         <div className="lg:col-span-1">
                             <div className="bg-secondary/20 rounded-3xl border border-white/10 p-8 space-y-8 sticky top-24 shadow-2xl">
-
                                 {bookingSuccess ? (
                                     <div className="text-center space-y-6 py-4">
                                         <div className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mx-auto">
@@ -175,7 +201,7 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-serif text-white mb-2">¡Solicitud Enviada!</h3>
-                                            <p className="text-gray-500 text-xs">El profesional revisará tu solicitud y te contactará pronto.</p>
+                                            <p className="text-gray-500 text-xs">Tu reserva ha sido registrada.</p>
                                         </div>
                                         <Button variant="gold" className="w-full font-bold" onClick={() => router.push("/marketplace")}>
                                             Volver al Marketplace
@@ -192,10 +218,9 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                                                 {!service.price && <span className="text-gray-500 text-xs">(Consultar precio)</span>}
                                             </div>
                                         </div>
-
                                         <div className="space-y-4">
                                             <div className="space-y-2">
-                                                <label className="text-[10px] uppercase font-bold text-white tracking-widest px-1">Fecha Sugerida (Opcional)</label>
+                                                <label className="text-[10px] uppercase font-bold text-white tracking-widest px-1">Fecha Sugerida</label>
                                                 <input
                                                     type="datetime-local"
                                                     className="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:border-gold outline-none transition-colors"
@@ -203,49 +228,42 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                                                     onChange={(e) => setSelectedDate(e.target.value)}
                                                 />
                                             </div>
-
                                             <Button
                                                 variant="gold"
                                                 className="w-full h-12 font-black uppercase tracking-widest group"
                                                 onClick={handleBooking}
                                                 disabled={bookingLoading}
                                             >
-                                                {bookingLoading ? (
-                                                    <Loader2 className="w-4 h-4 animate-spin" />
-                                                ) : (
+                                                {bookingLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                                                     <>
-                                                        Reservar ahora
+                                                        {service.price && service.price > 0 ? "Pagar y Reservar" : "Solicitar Reserva"}
                                                         <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                                                     </>
                                                 )}
                                             </Button>
-
                                             <p className="text-[9px] text-gray-600 text-center px-4 leading-relaxed uppercase font-bold tracking-tight">
-                                                Al reservar, envías una solicitud al profesional. El pago se coordina directamente con el prestador.
+                                                {service.price && service.price > 0
+                                                    ? "El pago se procesará de forma segura a través de Stripe."
+                                                    : "Al reservar, envías una solicitud al profesional."}
                                             </p>
-                                        </div>
-
-                                        <div className="pt-6 border-t border-white/5 space-y-4">
-                                            <div className="flex items-center gap-3 text-xs text-gray-500">
-                                                <GraduationCap className="w-4 h-4 text-gold/60" />
-                                                Calidad garantizada
-                                            </div>
-                                            <div className="flex items-center gap-3 text-xs text-gray-500">
-                                                <CalendarIcon className="w-4 h-4 text-gold/60" />
-                                                Cancelación flexible
-                                            </div>
                                         </div>
                                     </>
                                 )}
-
                             </div>
                         </div>
-
                     </div>
                 </div>
             </main>
-
             <Footer />
+
+            <PaymentModal
+                isOpen={isPaymentOpen}
+                clientSecret={clientSecret}
+                onClose={() => setIsPaymentOpen(false)}
+                onSuccess={handlePaymentSuccess}
+                amount={service?.price}
+                currency={service?.currency || "USD"}
+            />
         </div>
     )
 }

@@ -36,7 +36,7 @@ export async function POST(req: Request) {
                 action: "PROFESSIONAL_VERIFICATION_REQUESTED",
                 entityType: "TangoProfile",
                 entityId: session.user.id,
-                metadata: { roles: validated.professionalRoles }
+                metadata: JSON.stringify({ roles: validated.professionalRoles })
             }
         });
 

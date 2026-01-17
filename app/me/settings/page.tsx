@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Download, Trash2, AlertTriangle, Shield, Eye, EyeOff } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useToast } from "@/components/ui/toast-provider"
+import { StripeConnectButton } from "@/components/stripe/connect-stripe-button"
 
 export default function SettingsPage() {
     const router = useRouter()
@@ -96,6 +97,33 @@ export default function SettingsPage() {
                         <h1 className="text-4xl font-serif text-white">Settings</h1>
                         <p className="text-gray-500">Manage your account and privacy settings</p>
                     </div>
+
+                    {/* Subscription & Payments */}
+                    <Card className="bg-emerald-900/10 border-emerald-500/20">
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2 text-white">
+                                <Shield className="w-5 h-5 text-emerald-400" />
+                                Monetización & Pagos
+                            </CardTitle>
+                            <CardDescription className="text-gray-400">
+                                Gestiona tus ingresos como profesional
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="flex items-start justify-between p-4 bg-white/5 border border-white/5 rounded-xl">
+                                <div className="flex-1">
+                                    <h3 className="text-white font-bold mb-1 flex items-center gap-2">
+                                        <Download className="w-4 h-4 text-emerald-400" />
+                                        Stripe Connect
+                                    </h3>
+                                    <p className="text-gray-400 text-sm">
+                                        Conecta tu cuenta bancaria para recibir pagos por tus servicios y reservas.
+                                    </p>
+                                </div>
+                                <StripeConnectButton />
+                            </div>
+                        </CardContent>
+                    </Card>
 
                     {/* Privacy & Data Section */}
                     <Card className="bg-secondary/10 border-white/5">
