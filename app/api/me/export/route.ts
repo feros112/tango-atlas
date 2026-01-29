@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { NextResponse } from "next/server";
 
-export async function GET(req: Request) {
+export async function GET() {
     try {
         const session = await auth();
         if (!session?.user?.id) {
@@ -141,7 +141,7 @@ export async function GET(req: Request) {
             status: 200,
             headers: {
                 'Content-Type': 'application/json',
-                'Content-Disposition': `attachment; filename="tangoatlas-data-export-${userId}-${Date.now()}.json"`
+                'Content-Disposition': `attachment; filename="tangobuddy-data-export-${userId}-${Date.now()}.json"`
             }
         });
 

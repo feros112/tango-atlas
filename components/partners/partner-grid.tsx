@@ -25,11 +25,11 @@ export function PartnerGrid({ filters }: PartnerGridProps) {
                 if (filters.styles?.length > 0) queryParams.append("styles", filters.styles.join(","))
                 if (filters.dateStart) queryParams.append("date", filters.dateStart)
 
-                const res = await fetch(`/api/partners/search?${queryParams.toString()}`)
+                const res = await fetch(`/api/search/buddies?${queryParams.toString()}`)
                 if (!res.ok) throw new Error("Error al obtener partners")
 
                 const data = await res.json()
-                setPartners(data.candidates || [])
+                setPartners(data || [])
             } catch (err: any) {
                 setError(err.message)
             } finally {

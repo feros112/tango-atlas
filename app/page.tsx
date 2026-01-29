@@ -24,13 +24,13 @@ export default function Home() {
               Encuentra con quién bailar <br />
               tango, <span className="text-gold">donde estés.</span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
-              No es una app de citas. <br />
-              Es una red global de tango para conectar en la pista.
+            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 font-light">
+              TangoBuddy es una red global para conectar bailarines, prácticas y eventos. <br />
+              <span className="text-gold/80">No es una app de citas. Es tango.</span>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="gold" size="lg" className="px-10 py-6 text-lg" asChild>
-                <Link href="/register">Crear perfil de tango</Link>
+                <Link href="/register">Crear mi perfil de tango</Link>
               </Button>
               <Button variant="goldOutline" size="lg" className="px-10 py-6 text-lg" asChild>
                 <Link href="/events">Explorar eventos</Link>
@@ -75,9 +75,9 @@ export default function Home() {
                 <div className="w-16 h-16 bg-burgundy/20 rounded-full flex items-center justify-center mx-auto mb-6">
                   <Users className="w-8 h-8 text-gold" />
                 </div>
-                <h3 className="text-xl font-medium">1. Crea tu Perfil</h3>
+                <h3 className="text-xl font-medium">1. Crea tu perfil</h3>
                 <p className="text-gray-400 leading-relaxed">
-                  Define tu rol (Leader/Follower), nivel y estilos. Muestra quién eres en la pista de baile.
+                  Define tu rol, nivel, estilo y objetivos. Muestra quién eres en la pista de baile.
                 </p>
               </div>
 
@@ -85,9 +85,9 @@ export default function Home() {
                 <div className="w-16 h-16 bg-burgundy/20 rounded-full flex items-center justify-center mx-auto mb-6">
                   <Search className="w-8 h-8 text-gold" />
                 </div>
-                <h3 className="text-xl font-medium">2. Encuentra Partners</h3>
+                <h3 className="text-xl font-medium">2. Encuentra tu buddy</h3>
                 <p className="text-gray-400 leading-relaxed">
-                  Busca bailarines locales o viajeros que coincidan con tus estilos y nivel de compatibilidad.
+                  Encuentra tu TangoBuddy con filtros reales (no apariencia) que coincidan con tus estilos.
                 </p>
               </div>
 
@@ -95,9 +95,9 @@ export default function Home() {
                 <div className="w-16 h-16 bg-burgundy/20 rounded-full flex items-center justify-center mx-auto mb-6">
                   <MessageSquare className="w-8 h-8 text-gold" />
                 </div>
-                <h3 className="text-xl font-medium">3. Conecta y Baila</h3>
+                <h3 className="text-xl font-medium">3. Conecta y coordina</h3>
                 <p className="text-gray-400 leading-relaxed">
-                  Envía una solicitud. Chatea solo si ambos aceptan. Encuéntrense en la milonga de forma segura.
+                  Conecta y coordina práctica, clase o milonga con respeto. El tango se organiza mejor así.
                 </p>
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function Home() {
         {/* Is it for you? Segmentación */}
         <section className="py-24 bg-secondary">
           <div className="container mx-auto px-4">
-            <h2 className="font-serif text-4xl text-center mb-16">¿Es para ti?</h2>
+            <h2 className="font-serif text-4xl text-center mb-16">¿Para quién es?</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Local */}
@@ -115,7 +115,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-[url('/images/bailarin-local.png')] bg-cover bg-center grayscale transition-transform duration-500 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-black/60 z-10" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end z-20">
-                  <h4 className="text-xl font-serif text-gold mb-2">El Bailarín Local</h4>
+                  <h4 className="text-xl font-serif text-gold mb-2">Bailarines locales</h4>
                   <p className="text-sm text-gray-300">Para quienes buscan practicar o ir a la milonga en su propia ciudad.</p>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-[url('/images/viajero.png')] bg-cover bg-center grayscale transition-transform duration-500 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-black/60 z-10" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end z-20">
-                  <h4 className="text-xl font-serif text-gold mb-2">El Viajero</h4>
+                  <h4 className="text-xl font-serif text-gold mb-2">Viajeros del tango</h4>
                   <p className="text-sm text-gray-300">Anuncia tus viajes. Encuentra guías y partners antes de aterrizar.</p>
                 </div>
               </div>
@@ -135,7 +135,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-[url('/images/organizador.png')] bg-cover bg-center grayscale transition-transform duration-500 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-black/60 z-10" />
                 <div className="absolute inset-0 p-8 flex flex-col justify-end z-20">
-                  <h4 className="text-xl font-serif text-gold mb-2">El Organizador</h4>
+                  <h4 className="text-xl font-serif text-gold mb-2">Organizadores culturales</h4>
                   <p className="text-sm text-gray-300">Publica tus eventos en la agenda global y atrae visitas del mundo.</p>
                 </div>
               </div>

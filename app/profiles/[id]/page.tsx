@@ -11,7 +11,7 @@ import {
     Users, MapPin, Star, Calendar,
     Languages, Shield, Loader2,
     ChevronLeft, MessageSquare, UserPlus, Check,
-    ShieldCheck, Gem, Edit, Sparkles, Heart
+    ShieldCheck, Gem, Edit, Sparkles, Heart, Target, Plane
 } from "lucide-react"
 import Link from "next/link"
 import { VideoGallery } from "@/components/profiles/video-gallery"
@@ -100,14 +100,40 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
         </div>
     )
 
-    if (!profile) return (
-        <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-            <p className="text-gray-500 mb-4">El perfil que buscas no existe o es privado.</p>
-            <Button variant="gold" asChild>
-                <Link href="/search">Volver a la búsqueda</Link>
-            </Button>
-        </div>
-    )
+    if (!profile) {
+        if (isOwnProfile) {
+            return (
+                <div className="min-h-screen bg-charcoal flex flex-col items-center justify-center p-4">
+                    <Navbar />
+                    <div className="max-w-md w-full text-center space-y-6 pt-20">
+                        <div className="w-20 h-20 bg-burgundy/10 rounded-full flex items-center justify-center mx-auto ring-1 ring-burgundy/20">
+                            <Sparkles className="w-10 h-10 text-gold" />
+                        </div>
+                        <h2 className="text-3xl font-serif text-white">¡Bienvenido a Tango Buddy!</h2>
+                        <p className="text-gray-400">Tu perfil personal aún no ha sido configurado. Completa tu información para empezar a conectar con la comunidad.</p>
+                        <Button variant="gold" size="lg" className="w-full font-bold" asChild>
+                            <Link href="/onboarding">Configurar mi perfil</Link>
+                        </Button>
+                    </div>
+                    <Footer />
+                </div>
+            )
+        }
+
+        return (
+            <div className="min-h-screen bg-charcoal flex flex-col items-center justify-center p-4">
+                <Navbar />
+                <div className="text-center space-y-4 pt-20">
+                    <Shield className="w-16 h-16 text-gray-700 mx-auto opacity-20" />
+                    <p className="text-gray-500">El perfil que buscas no existe o ha sido configurado como privado.</p>
+                    <Button variant="outline" className="border-white/10 text-gray-400" asChild>
+                        <Link href="/search">Volver a la búsqueda</Link>
+                    </Button>
+                </div>
+                <Footer />
+            </div>
+        )
+    }
 
     return (
         <div className="min-h-screen bg-charcoal flex flex-col">
@@ -200,7 +226,7 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                 </div>
 
                 {/* Main Content Grid */}
-                <div className="grid gap-6">
+                <div className="grid gap-8 pb-20">
 
                     {/* Pro Call to Action (Own Profile) */}
                     {isOwnProfile && profile.user.subscriptionTier === "FREE" && (
@@ -216,59 +242,124 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
                         </Card>
                     )}
 
-                    {/* Compatibility & Stats */}
+                    {/* Stats Card */}
                     <Card className="bg-secondary/20 border-white/5">
-                        <CardContent className="p-6 grid grid-cols-2 gap-4 divide-x divide-white/5">
+                        <CardContent className="p-6 grid grid-cols-3 gap-4 divide-x divide-white/5">
                             <div className="text-center">
-                                <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Match Score</p>
-                                <div className="flex items-center justify-center gap-2">
+                                <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Match</p>
+                                <div className="flex items-center justify-center gap-1.5">
                                     <Star className="w-4 h-4 text-gold fill-gold" />
-                                    <span className="text-2xl font-serif text-white">85%</span>
+                                    <span className="text-xl font-serif text-white">85%</span>
                                 </div>
                             </div>
                             <div className="text-center">
-                                <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Ubicación</p>
+                                <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Experiencia</p>
+                                <span className="text-sm font-medium text-gray-300">{profile.experienceYears || "N/A"}</span>
+                            </div>
+                            <div className="text-center">
+                                <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Idiomas</p>
                                 <div className="flex items-center justify-center gap-1 text-gray-300">
-                                    <MapPin className="w-3 h-3 text-gold" />
-                                    <span className="text-sm font-medium">B. Aires, ARG</span>
+                                    <Languages className="w-3 h-3 text-gold" />
+                                    <span className="text-sm font-medium">{profile.languages || "ES/EN"}</span>
                                 </div>
                             </div>
                         </CardContent>
                     </Card>
 
-                    {/* styles */}
-                    <section>
-                        <h3 className="text-xs uppercase tracking-[0.2em] text-gray-600 mb-4 font-bold px-1">Estilos Preferidos</h3>
-                        <div className="flex flex-wrap gap-2">
-                            {profile.styles.split(',').map((style: string) => (
-                                <div key={style} className="px-4 py-2 rounded-lg bg-secondary/30 border border-white/5 text-sm text-gray-300">
-                                    {style}
-                                </div>
-                            ))}
+                    {/* styles & Goals */}
+                    <div className="grid sm:grid-cols-2 gap-8">
+                        <section>
+                            <h3 className="text-xs uppercase tracking-[0.2em] text-gray-600 mb-4 font-bold px-1 flex items-center gap-2">
+                                <Sparkles className="w-3 h-3 text-gold" /> Estilos que disfruta
+                            </h3>
+                            <div className="flex flex-wrap gap-2">
+                                {profile.user.stylesList?.length > 0 ? (
+                                    profile.user.stylesList.map((s: any) => (
+                                        <Badge key={s.style} variant="secondary" className="bg-secondary/40 border-white/5 text-gray-300 px-3 py-1 font-medium">
+                                            {s.style}
+                                        </Badge>
+                                    ))
+                                ) : (
+                                    profile.styles.split(',').filter(Boolean).map((style: string) => (
+                                        <Badge key={style} variant="secondary" className="bg-secondary/40 border-white/5 text-gray-300 px-3 py-1">
+                                            {style}
+                                        </Badge>
+                                    ))
+                                )}
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 className="text-xs uppercase tracking-[0.2em] text-gray-600 mb-4 font-bold px-1 flex items-center gap-2">
+                                <Target className="w-3 h-3 text-burgundy" /> Objetivos de tango
+                            </h3>
+                            <div className="flex flex-wrap gap-2">
+                                {profile.user.goals?.length > 0 ? (
+                                    profile.user.goals.map((g: any) => (
+                                        <Badge key={g.goal} variant="outline" className="border-gold/20 text-gold px-3 py-1 bg-gold/5">
+                                            {g.goal}
+                                        </Badge>
+                                    ))
+                                ) : (
+                                    <p className="text-xs text-gray-600 italic">No especificados</p>
+                                )}
+                            </div>
+                        </section>
+                    </div>
+
+                    {/* Mobility */}
+                    <section className="bg-secondary/10 p-6 rounded-2xl border border-white/5">
+                        <h3 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4 font-bold flex items-center gap-2">
+                            <Plane className="w-4 h-4 text-gold" /> Disponibilidad de Viaje
+                        </h3>
+                        <div className="flex gap-6">
+                            <div className={cn("flex items-center gap-2 text-sm", profile.user.mobility?.willingLocal ? "text-white" : "text-gray-600")}>
+                                <div className={cn("w-2 h-2 rounded-full", profile.user.mobility?.willingLocal ? "bg-gold" : "bg-gray-800")} /> Local
+                            </div>
+                            <div className={cn("flex items-center gap-2 text-sm", profile.user.mobility?.willingNational ? "text-white" : "text-gray-600")}>
+                                <div className={cn("w-2 h-2 rounded-full", profile.user.mobility?.willingNational ? "bg-gold" : "bg-gray-800")} /> Nacional
+                            </div>
+                            <div className={cn("flex items-center gap-2 text-sm", profile.user.mobility?.willingInternational ? "text-white" : "text-gray-600")}>
+                                <div className={cn("w-2 h-2 rounded-full", profile.user.mobility?.willingInternational ? "bg-gold" : "bg-gray-800")} /> Internacional
+                            </div>
                         </div>
                     </section>
 
-                    {/* Professional Bio */}
-                    {profile.verificationStatus === "VERIFIED" && profile.professionalBio && (
-                        <section className="bg-gold/5 p-6 rounded-2xl border border-gold/10 relative overflow-hidden">
-                            <div className="absolute top-0 right-0 p-4 opacity-10">
-                                <Sparkles className="w-12 h-12 text-gold" />
+                    {/* Trips */}
+                    {profile.user.tripPlans?.length > 0 && (
+                        <section>
+                            <h3 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4 font-bold px-1 flex items-center gap-2">
+                                <Calendar className="w-3 h-3" /> Viajes Confirmados
+                            </h3>
+                            <div className="grid gap-3">
+                                {profile.user.tripPlans.map((trip: any) => (
+                                    <div key={trip.id} className="flex items-center justify-between p-4 bg-secondary/20 border border-white/5 rounded-2xl hover:bg-secondary/30 transition-colors">
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-12 h-12 rounded-xl bg-burgundy/10 flex items-center justify-center border border-burgundy/20">
+                                                <MapPin className="w-6 h-6 text-burgundy" />
+                                            </div>
+                                            <div>
+                                                <p className="text-white font-serif text-lg">{trip.city?.name || "Destino"}</p>
+                                                <p className="text-xs text-gray-500 font-medium">
+                                                    {new Date(trip.startDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })} – {new Date(trip.endDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <Badge variant="outline" className="text-[10px] border-white/10 text-gray-400 capitalize bg-white/5">Confirmado</Badge>
+                                    </div>
+                                ))}
                             </div>
-                            <h3 className="text-xs uppercase tracking-[0.2em] text-gold mb-3 font-bold">Perfil Profesional</h3>
-                            <p className="text-gray-300 leading-relaxed font-serif text-lg">
-                                {profile.professionalBio}
-                            </p>
                         </section>
                     )}
 
                     {/* Bio */}
-                    <section className="bg-secondary/10 p-6 rounded-2xl border border-white/5 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 p-4 opacity-5">
-                            <Shield className="w-12 h-12 text-white" />
+                    <section className="bg-secondary/5 p-8 rounded-3xl border border-white/5 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 p-6 opacity-[0.03]">
+                            <Shield className="w-24 h-24 text-white" />
                         </div>
-                        <h3 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3 font-bold">Bio del Bailarín</h3>
-                        <p className="text-gray-300 leading-relaxed italic">
-                            "{profile.bio || "Este bailarín aún no ha compartido su bio, pero está listo para la pista."}"
+                        <h3 className="text-xs uppercase tracking-[0.3em] text-gray-600 mb-4 font-bold">Resumen de Baile</h3>
+                        <p className="text-gray-300 leading-relaxed italic text-lg font-serif">
+                            &ldquo;{profile.bio || "Este bailarín aún no ha compartido su bio, pero está listo para la pista."}&rdquo;
                         </p>
                     </section>
 
@@ -279,8 +370,6 @@ export default function ProfilePage({ params }: { params: Promise<{ id: string }
 
                     {/* Referencias (Fase 2) */}
                     <ReferenceList targetUserId={id} targetUserName={profile.user.name} />
-
-
                 </div>
 
             </main>

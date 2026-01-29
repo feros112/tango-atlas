@@ -24,7 +24,7 @@ export default function PrivacyPage() {
                             Última actualización: Enero 2026
                         </p>
                         <p className="text-gray-400 max-w-2xl mx-auto">
-                            En TangoAtlas, tu privacidad es fundamental. Esta política explica qué datos recolectamos,
+                            En Tango Buddy, tu privacidad es fundamental. Esta política explica qué datos recolectamos,
                             cómo los usamos y cuáles son tus derechos.
                         </p>
                     </div>
@@ -215,7 +215,7 @@ export default function PrivacyPage() {
                         <section id="retencion">
                             <h2 className="text-2xl font-serif text-white mb-4">5. Retención de Datos</h2>
                             <ul className="list-disc list-inside text-gray-400 space-y-2">
-                                <li><strong className="text-white">Cuenta activa:</strong> Mientras uses TangoAtlas</li>
+                                <li><strong className="text-white">Cuenta activa:</strong> Mientras uses Tango Buddy</li>
                                 <li><strong className="text-white">Cuenta eliminada:</strong> 30 días para eliminación completa</li>
                                 <li><strong className="text-white">Mensajes:</strong> Anonimizados al eliminar cuenta</li>
                                 <li><strong className="text-white">Audit logs:</strong> 2 años para cumplimiento legal</li>
@@ -244,7 +244,7 @@ export default function PrivacyPage() {
                                 7. Transferencias Internacionales
                             </h2>
                             <p className="text-gray-400 leading-relaxed mb-4">
-                                TangoAtlas opera globalmente. Tus datos pueden ser transferidos y procesados en países
+                                Tango Buddy opera globalmente. Tus datos pueden ser transferidos y procesados en países
                                 fuera de tu residencia. Usamos Cláusulas Contractuales Tipo (SCC) aprobadas por la UE
                                 para proteger tus datos en transferencias internacionales.
                             </p>
@@ -256,7 +256,7 @@ export default function PrivacyPage() {
                         <section id="menores">
                             <h2 className="text-2xl font-serif text-white mb-4">8. Menores de Edad</h2>
                             <p className="text-gray-400 leading-relaxed">
-                                TangoAtlas es solo para mayores de 18 años. No recolectamos intencionalmente datos
+                                Tango Buddy es solo para mayores de 18 años. No recolectamos intencionalmente datos
                                 de menores. Si descubrimos que un menor nos proporcionó datos, los eliminaremos inmediatamente.
                             </p>
                         </section>
@@ -265,7 +265,7 @@ export default function PrivacyPage() {
                             <h2 className="text-2xl font-serif text-white mb-4">9. Cambios a esta Política</h2>
                             <p className="text-gray-400 leading-relaxed">
                                 Podemos actualizar esta política ocasionalmente. Te notificaremos de cambios significativos
-                                por email o mediante un aviso en la plataforma. La fecha de "Última actualización" al inicio
+                                por email o mediante un aviso en la plataforma. La fecha de &quot;Última actualización&quot; al inicio
                                 de esta página indica cuándo fue modificada por última vez.
                             </p>
                         </section>
@@ -278,26 +278,26 @@ export default function PrivacyPage() {
                             <div className="bg-white/5 border border-white/5 rounded-xl p-6 space-y-2">
                                 <p className="text-gray-400">
                                     <strong className="text-white">Email General:</strong>{" "}
-                                    <a href="mailto:[email protected]" className="text-gold hover:underline">
-                                        [email protected]
+                                    <a href="mailto:privacy@tangobuddy.com" className="text-gold hover:underline">
+                                        privacy@tangobuddy.com
                                     </a>
                                 </p>
                                 <p className="text-gray-400">
                                     <strong className="text-white">Derechos de Datos (ARCO):</strong>{" "}
-                                    <a href="mailto:[email protected]" className="text-gold hover:underline">
-                                        [email protected]
+                                    <a href="mailto:privacy@tangobuddy.com" className="text-gold hover:underline">
+                                        privacy@tangobuddy.com
                                     </a>
                                 </p>
                                 <p className="text-gray-400">
                                     <strong className="text-white">GDPR (Europa):</strong>{" "}
-                                    <a href="mailto:[email protected]" className="text-gold hover:underline">
-                                        [email protected]
+                                    <a href="mailto:privacy@tangobuddy.com" className="text-gold hover:underline">
+                                        privacy@tangobuddy.com
                                     </a>
                                 </p>
                                 <p className="text-gray-400">
                                     <strong className="text-white">Seguridad:</strong>{" "}
-                                    <a href="mailto:[email protected]" className="text-gold hover:underline">
-                                        [email protected]
+                                    <a href="mailto:security@tangobuddy.com" className="text-gold hover:underline">
+                                        security@tangobuddy.com
                                     </a>
                                 </p>
                             </div>

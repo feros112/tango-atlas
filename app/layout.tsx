@@ -15,14 +15,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "TangoAtlas | The Global Tango Network",
+  title: "Tango Buddy | The Global Tango Network",
   description: "Encuentra con quién bailar tango, donde estés. No es una app de citas. Es una red global de tango.",
   manifest: "/manifest.json",
   themeColor: "#121212",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "TangoAtlas",
+    title: "Tango Buddy",
   },
 };
 

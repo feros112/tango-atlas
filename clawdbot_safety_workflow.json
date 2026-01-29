@@ -1,0 +1,152 @@
+{
+    "name": "Clawdbot - Tango Buddy Safety Shield",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [
+                        {
+                            "field": "cronExpression",
+                            "expression": "0 */4 * * *"
+                        }
+                    ]
+                }
+            },
+            "id": "s1a2f3e4-d5s6-47a8-b9c0-1d2e3f4g5h6i",
+            "name": "Every 4 Hours",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.1,
+            "position": [
+                200,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "url": "https://tangobuddy.com/api/admin/users",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "options": {}
+            },
+            "id": "u1n2u3u4-u5u6-u7u8-u9u0-u1u2u3u4u5u6",
+            "name": "Get Recent Users",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                420,
+                300
+            ],
+            "credentials": {
+                "httpHeaderAuth": {
+                    "id": "YOUR_TANGO_BUDDY_AUTH_ID"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "modelDescription": "Fraud and Scam Detection Agent for Tango Buddy Profiles.",
+                "prompt": "Analyze the following user profile data. Look for indicators of potential romance scams, scammers (fake photos, generic hyper-professional bios in a community app), or commercial spam. \n\nUser Data:\n- Name: {{ $json.name }}\n- Bio: {{ $json.tangoProfile?.bio || 'No bio' }}\n- Level: {{ $json.tangoProfile?.level }}\n- Role: {{ $json.tangoProfile?.iAm }}\n\nRules:\n1. Provide a Risk Score (0-100).\n2. Identify specific red flags.\n3. Type must be 'PROFILE_VERIFICATION' or 'SCAM_DETECTION'.\n\nReturn strictly JSON: { \"riskScore\": number, \"findings\": \"string\", \"type\": \"string\" }",
+                "options": {
+                    "temperature": 0.1
+                }
+            },
+            "id": "a1i2s3a4-f5e6-t7y8-s9h1-i2e3l4l5d6b7",
+            "name": "AI Safety Scan",
+            "type": "n8n-nodes-base.openAi",
+            "typeVersion": 1.2,
+            "position": [
+                640,
+                300
+            ],
+            "credentials": {
+                "openAiApi": {
+                    "id": "YOUR_OPENAI_CREDENTIAL_ID"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://tangobuddy.com/api/clawdbot/safety-report",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "bodyParametersUI": {
+                    "parameter": [
+                        {
+                            "name": "targetUserId",
+                            "value": "={{ $node[\"Get Recent Users\"].json[\"id\"] }}"
+                        },
+                        {
+                            "name": "scanType",
+                            "value": "={{ $json.type }}"
+                        },
+                        {
+                            "name": "riskScore",
+                            "value": "={{ $json.riskScore }}"
+                        },
+                        {
+                            "name": "findings",
+                            "value": "={{ $json.findings }}"
+                        },
+                        {
+                            "name": "actionTaken",
+                            "value": "AI Flagged for review"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "r1e2p3o4-r5t6-a7p8-p9i0-c1l2a3w4d5b6",
+            "name": "Submit Safety Report",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                860,
+                300
+            ],
+            "credentials": {
+                "httpHeaderAuth": {
+                    "id": "YOUR_TANGO_BUDDY_AUTH_ID"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Every 4 Hours": {
+            "main": [
+                [
+                    {
+                        "node": "Get Recent Users",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Recent Users": {
+            "main": [
+                [
+                    {
+                        "node": "AI Safety Scan",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "AI Safety Scan": {
+            "main": [
+                [
+                    {
+                        "node": "Submit Safety Report",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {}
+}

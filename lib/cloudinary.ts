@@ -1,11 +1,11 @@
 /**
- * Cloudinary Utility for TangoAtlas
+ * Cloudinary Utility for Tango Buddy
  * 
  * This utility handles image optimization and transformations.
  * Note: Requires CLOUDINARY_CLOUD_NAME in .env
  */
 
-const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "tango-atlas";
+const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "tango-buddy";
 
 export const getOptimizedImage = (publicId: string, options: {
     width?: number;

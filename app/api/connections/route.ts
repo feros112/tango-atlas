@@ -5,6 +5,7 @@ import { z } from "zod";
 
 const requestSchema = z.object({
     targetUserId: z.string().min(1),
+    message: z.string().optional(),
 });
 
 // GET: List connections of current user
@@ -24,8 +25,32 @@ export async function GET(req: Request) {
             ...(status ? { status } : {})
         },
         include: {
-            requester: { select: { id: true, name: true, image: true, tangoProfile: true } },
-            receiver: { select: { id: true, name: true, image: true, tangoProfile: true } },
+            requester: {
+                select: {
+                    id: true,
+                    name: true,
+                    image: true,
+                    tangoProfile: {
+                        select: {
+                            iAm: true,
+                            level: true
+                        }
+                    }
+                }
+            },
+            receiver: {
+                select: {
+                    id: true,
+                    name: true,
+                    image: true,
+                    tangoProfile: {
+                        select: {
+                            iAm: true,
+                            level: true
+                        }
+                    }
+                }
+            },
         }
     });
 
@@ -39,7 +64,7 @@ export async function POST(req: Request) {
         if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
         const body = await req.json();
-        const { targetUserId } = await requestSchema.parseAsync(body);
+        const { targetUserId, message } = await requestSchema.parseAsync(body);
 
         if (targetUserId === session.user.id) {
             return NextResponse.json({ error: "Cannot connect with self" }, { status: 400 });
@@ -77,7 +102,8 @@ export async function POST(req: Request) {
             data: {
                 requesterId: session.user.id,
                 receiverId: targetUserId,
-                status: "PENDING"
+                status: "PENDING",
+                message: message || ""
             }
         });
 

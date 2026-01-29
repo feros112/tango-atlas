@@ -7,13 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Download, Trash2, AlertTriangle, Shield, Eye, EyeOff } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { Download, Trash2, AlertTriangle, Shield, Eye } from "lucide-react"
 import { useToast } from "@/components/ui/toast-provider"
 import { StripeConnectButton } from "@/components/stripe/connect-stripe-button"
 
 export default function SettingsPage() {
-    const router = useRouter()
     const { showToast } = useToast()
     const [showDeleteSection, setShowDeleteSection] = useState(false)
     const [deletePassword, setDeletePassword] = useState("")
@@ -31,14 +29,14 @@ export default function SettingsPage() {
             const url = window.URL.createObjectURL(blob)
             const a = document.createElement("a")
             a.href = url
-            a.download = `tangoatlas-data-export-${Date.now()}.json`
+            a.download = `tangobuddy-data-export-${Date.now()}.json`
             document.body.appendChild(a)
             a.click()
             window.URL.revokeObjectURL(url)
             document.body.removeChild(a)
 
             showToast("success", "Data exported successfully")
-        } catch (error) {
+        } catch {
             showToast("error", "Failed to export data")
         } finally {
             setIsExporting(false)
@@ -80,8 +78,9 @@ export default function SettingsPage() {
                 window.location.href = "/api/auth/signout"
             }, 2000)
 
-        } catch (error: any) {
-            showToast("error", error.message || "Failed to delete account")
+        } catch (error) {
+            const err = error as Error
+            showToast("error", err.message || "Failed to delete account")
             setIsDeleting(false)
         }
     }
@@ -318,7 +317,7 @@ export default function SettingsPage() {
                                 Terms of Service
                             </a>
                             <span className="text-gray-700">•</span>
-                            <a href="mailto:[email protected]" className="text-gold hover:underline">
+                            <a href="mailto:privacy@tangobuddy.com" className="text-gold hover:underline">
                                 Contact Privacy Team
                             </a>
                         </div>

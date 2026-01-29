@@ -29,7 +29,7 @@ export function AdvertisingBanner() {
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
                                 <Link
-                                    href="mailto:advertising@tangoatlas.com?subject=Consulta%20Publicitaria"
+                                    href="mailto:support@tangobuddy.com?subject=Consulta%20Publicitaria"
                                     className="inline-flex items-center gap-2 px-8 py-3 bg-gold hover:bg-gold/90 text-charcoal font-medium rounded-lg transition-colors"
                                 >
                                     Consultar Espacios Publicitarios

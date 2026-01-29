@@ -9,7 +9,7 @@ export default function LoginPage() {
                 {/* Logo and Home Link */}
                 <Link href="/" className="flex items-center justify-center gap-2 group">
                     <span className="text-3xl font-serif text-gold group-hover:text-gold/80 transition-colors">
-                        TangoAtlas
+                        Tango Buddy
                     </span>
                 </Link>
 

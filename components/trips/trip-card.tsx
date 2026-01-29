@@ -9,12 +9,16 @@ import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import { cn } from "@/lib/utils"
 
-interface TripCardProps {
-    trip: any
-    onSuccess: () => void
+interface Trip {
+    id: string;
+    startDate: string;
+    endDate: string;
+    visibility: string;
+    city: { name: string };
+    country: { name: string };
 }
 
-export function TripCard({ trip, onSuccess }: TripCardProps) {
+export function TripCard({ trip, onSuccess }: { trip: Trip, onSuccess: () => void }) {
     const [deleting, setDeleting] = useState(false)
 
     const startDate = new Date(trip.startDate)
@@ -84,16 +88,28 @@ export function TripCard({ trip, onSuccess }: TripCardProps) {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-10 w-10 text-gray-600 hover:text-destructive hover:bg-destructive/10 transition-colors"
-                                onClick={handleDelete}
-                                disabled={deleting}
-                            >
-                                {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
-                            </Button>
+                        <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+                            <Badge variant="outline" className="text-[9px] border-white/10 text-gray-500 bg-white/5">
+                                {trip.visibility === "PUBLIC" ? "Público" : "Solo Conexiones"}
+                            </Badge>
+                            <div className="flex gap-1">
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-10 w-10 text-gray-600 hover:text-white hover:bg-white/5"
+                                >
+                                    <div className="w-4 h-4 rounded-full border border-gray-600" />
+                                </Button>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-10 w-10 text-gray-600 hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                    onClick={handleDelete}
+                                    disabled={deleting}
+                                >
+                                    {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                                </Button>
+                            </div>
                         </div>
                     </div>
 

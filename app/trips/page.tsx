@@ -8,8 +8,16 @@ import { TripCard } from "@/components/trips/trip-card"
 import { CreateTripDialog } from "@/components/trips/create-trip-dialog"
 import { Plane, Plus, Loader2 } from "lucide-react"
 
+interface Trip {
+    id: string;
+    startDate: string;
+    endDate: string;
+    city: { name: string };
+    country: { name: string };
+}
+
 export default function TripsPage() {
-    const [trips, setTrips] = useState<any[]>([])
+    const [trips, setTrips] = useState<Trip[]>([])
     const [loading, setLoading] = useState(true)
     const [isCreateOpen, setIsCreateOpen] = useState(false)
 
@@ -61,7 +69,7 @@ export default function TripsPage() {
                         </div>
                         <h3 className="text-xl font-serif text-white mb-2">Aún no tienes viajes planeados</h3>
                         <p className="text-gray-500 max-w-sm mx-auto mb-8">
-                            TangoAtlas te ayuda a conectar con la comunidad local antes de que bajes del avión.
+                            Tango Buddy te ayuda a conectar con la comunidad local antes de que bajes del avión.
                         </p>
                         <Button variant="goldOutline" onClick={() => setIsCreateOpen(true)}>
                             Empezar a planear

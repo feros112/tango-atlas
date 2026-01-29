@@ -1,0 +1,1316 @@
+openapi: 3.0.3
+info:
+  title: TangoBuddy API
+  version: 1.0.0
+  description: >
+    API MVP para TangoBuddy (matching no romántico para tango, eventos y viajes).
+    Roles: USER, STAFF, ADMIN. Autenticación Bearer JWT.
+servers:
+  - url: https://api.tangobuddy.com/v1
+    description: Production
+  - url: http://localhost:3000/v1
+    description: Local
+
+tags:
+  - name: Auth
+  - name: Me
+  - name: Profiles
+  - name: Mobility
+  - name: Goals
+  - name: Styles
+  - name: Availability
+  - name: TripPlans
+  - name: Search
+  - name: Connections
+  - name: Messages
+  - name: Events
+  - name: Moderation
+  - name: Admin
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Crear cuenta
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignUpRequest"
+      responses:
+        "201":
+          description: Cuenta creada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Iniciar sesión
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /me:
+    get:
+      tags: [Me]
+      summary: Obtener mi usuario (incluye rol)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    patch:
+      tags: [Me]
+      summary: Actualizar datos básicos del usuario (displayName)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMeRequest"
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /profiles/me:
+    get:
+      tags: [Profiles]
+      summary: Obtener mi perfil de tango
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TangoProfile"
+    post:
+      tags: [Profiles]
+      summary: Crear mi perfil de tango (solo si no existe)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTangoProfileRequest"
+      responses:
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TangoProfile"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    patch:
+      tags: [Profiles]
+      summary: Actualizar mi perfil de tango
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTangoProfileRequest"
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TangoProfile"
+
+  /profiles/{userId}:
+    get:
+      tags: [Profiles]
+      summary: Obtener perfil público de tango de un usuario
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: OK (respeta privacidad: showCityOnly)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicProfile"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /mobility/me:
+    get:
+      tags: [Mobility]
+      summary: Obtener mi movilidad (disponibilidad para viajes)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserMobility"
+    put:
+      tags: [Mobility]
+      summary: Reemplazar mi movilidad
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertMobilityRequest"
+      responses:
+        "200":
+          description: Guardado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserMobility"
+
+  /goals/me:
+    get:
+      tags: [Goals]
+      summary: Obtener mis objetivos
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserGoals"
+    put:
+      tags: [Goals]
+      summary: Reemplazar lista completa de objetivos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplaceGoalsRequest"
+      responses:
+        "200":
+          description: Guardado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserGoals"
+
+  /styles/me:
+    get:
+      tags: [Styles]
+      summary: Obtener mis estilos (multi-selección)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserStyles"
+    put:
+      tags: [Styles]
+      summary: Reemplazar lista completa de estilos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplaceStylesRequest"
+      responses:
+        "200":
+          description: Guardado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserStyles"
+
+  /availability/me:
+    get:
+      tags: [Availability]
+      summary: Obtener mis slots de disponibilidad
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvailabilitySlots"
+    put:
+      tags: [Availability]
+      summary: Reemplazar slots de disponibilidad (lista completa)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplaceAvailabilityRequest"
+      responses:
+        "200":
+          description: Guardado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvailabilitySlots"
+
+  /trip-plans:
+    post:
+      tags: [TripPlans]
+      summary: Crear un viaje (Trip Plan)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTripPlanRequest"
+      responses:
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripPlan"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /trip-plans/me:
+    get:
+      tags: [TripPlans]
+      summary: Listar mis viajes
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripPlans"
+
+  /trip-plans/{tripPlanId}:
+    delete:
+      tags: [TripPlans]
+      summary: Eliminar mi viaje
+      parameters:
+        - $ref: "#/components/parameters/TripPlanId"
+      responses:
+        "204":
+          description: Eliminado
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /search/buddies:
+    get:
+      tags: [Search]
+      summary: Buscar TangoBuddies con score de compatibilidad
+      description: >
+        Devuelve candidatos con score (0-100) y desglose explicable.
+        Excluye bloqueos mutuos. Solo usuarios USER.
+      parameters:
+        - $ref: "#/components/parameters/CityIdQuery"
+        - $ref: "#/components/parameters/DateFromQuery"
+        - $ref: "#/components/parameters/DateToQuery"
+        - $ref: "#/components/parameters/GoalQuery"
+        - $ref: "#/components/parameters/StyleQuery"
+        - $ref: "#/components/parameters/MinScoreQuery"
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: Resultados con score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+
+  /connections:
+    get:
+      tags: [Connections]
+      summary: Listar mis conexiones y solicitudes
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/ConnectionStatus"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Connections"
+    post:
+      tags: [Connections]
+      summary: Enviar solicitud de conexión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateConnectionRequest"
+      responses:
+        "201":
+          description: Solicitud creada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Connection"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /connections/{connectionId}/accept:
+    patch:
+      tags: [Connections]
+      summary: Aceptar solicitud (solo addressee)
+      parameters:
+        - $ref: "#/components/parameters/ConnectionId"
+      responses:
+        "200":
+          description: Aceptada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Connection"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /connections/{connectionId}/reject:
+    patch:
+      tags: [Connections]
+      summary: Rechazar solicitud (solo addressee)
+      parameters:
+        - $ref: "#/components/parameters/ConnectionId"
+      responses:
+        "200":
+          description: Rechazada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Connection"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /connections/{connectionId}/messages:
+    get:
+      tags: [Messages]
+      summary: Listar mensajes (solo si conexión ACCEPTED y pertenece)
+      parameters:
+        - $ref: "#/components/parameters/ConnectionId"
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Messages"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [Messages]
+      summary: Enviar mensaje (solo si conexión ACCEPTED y pertenece)
+      parameters:
+        - $ref: "#/components/parameters/ConnectionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageRequest"
+      responses:
+        "201":
+          description: Enviado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /events:
+    get:
+      tags: [Events]
+      summary: Listar eventos por ciudad/fecha/tipo
+      security: []   # puede ser público; si prefieres requerir auth, elimina esta línea
+      parameters:
+        - $ref: "#/components/parameters/CityIdQuery"
+        - $ref: "#/components/parameters/DateFromQuery"
+        - $ref: "#/components/parameters/DateToQuery"
+        - name: type
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/EventType"
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Events"
+    post:
+      tags: [Events]
+      summary: Crear evento (USER crea como organizer -> queda PENDING_REVIEW; STAFF/ADMIN puede crear)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEventRequest"
+      responses:
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+
+  /events/{eventId}:
+    get:
+      tags: [Events]
+      summary: Obtener detalle de evento
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Events]
+      summary: Editar evento (creador o STAFF/ADMIN)
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEventRequest"
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /events/{eventId}/favorite:
+    post:
+      tags: [Events]
+      summary: Guardar evento como favorito
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "204":
+          description: Guardado
+    delete:
+      tags: [Events]
+      summary: Quitar favorito
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "204":
+          description: Eliminado
+
+  /moderation/reports:
+    get:
+      tags: [Moderation]
+      summary: Listar reportes (STAFF/ADMIN)
+      description: Requiere rol STAFF o ADMIN.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reports"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /moderation/reports/{reportId}:
+    patch:
+      tags: [Moderation]
+      summary: Actualizar estado de reporte (STAFF/ADMIN)
+      parameters:
+        - $ref: "#/components/parameters/ReportId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateReportRequest"
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /moderation/events/{eventId}/approve:
+    patch:
+      tags: [Moderation]
+      summary: Aprobar evento (STAFF/ADMIN)
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: Aprobado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /moderation/events/{eventId}/reject:
+    patch:
+      tags: [Moderation]
+      summary: Rechazar evento (STAFF/ADMIN)
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: Rechazado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: Listar usuarios (ADMIN)
+      description: Requiere rol ADMIN.
+      parameters:
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Users"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /admin/users/{userId}/role:
+    patch:
+      tags: [Admin]
+      summary: Cambiar rol de un usuario (ADMIN)
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeRoleRequest"
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /admin/audit-logs:
+    get:
+      tags: [Admin]
+      summary: Ver auditoría (ADMIN)
+      parameters:
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditLogs"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    UserId:
+      name: userId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ConnectionId:
+      name: connectionId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    TripPlanId:
+      name: tripPlanId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ReportId:
+      name: reportId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+
+    CityIdQuery:
+      name: cityId
+      in: query
+      required: false
+      schema: { type: string, format: uuid }
+    DateFromQuery:
+      name: dateFrom
+      in: query
+      required: false
+      schema: { type: string, format: date }
+    DateToQuery:
+      name: dateTo
+      in: query
+      required: false
+      schema: { type: string, format: date }
+    GoalQuery:
+      name: goal
+      in: query
+      required: false
+      schema: { $ref: "#/components/schemas/TangoGoal" }
+    StyleQuery:
+      name: style
+      in: query
+      required: false
+      schema: { $ref: "#/components/schemas/TangoStyle" }
+    MinScoreQuery:
+      name: minScore
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 100
+        default: 0
+    LimitQuery:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+    OffsetQuery:
+      name: offset
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+
+  responses:
+    BadRequest:
+      description: Solicitud inválida
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthorized:
+      description: No autenticado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: No autorizado (rol/propiedad)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: No encontrado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Conflict:
+      description: Conflicto (recurso ya existe)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    # ===== Common =====
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+        code: { type: string }
+        details: { type: object, additionalProperties: true }
+
+    UserRole:
+      type: string
+      enum: [USER, STAFF, ADMIN]
+
+    User:
+      type: object
+      required: [id, email, displayName, role, isActive, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        displayName: { type: string }
+        role: { $ref: "#/components/schemas/UserRole" }
+        isActive: { type: boolean }
+        emailVerifiedAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time, nullable: true }
+
+    Users:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/User" }
+        total: { type: integer }
+
+    # ===== Auth =====
+    SignUpRequest:
+      type: object
+      required: [email, password, displayName]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8 }
+        displayName: { type: string, minLength: 2, maxLength: 80 }
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+
+    AuthResponse:
+      type: object
+      required: [accessToken, user]
+      properties:
+        accessToken: { type: string }
+        user: { $ref: "#/components/schemas/User" }
+
+    UpdateMeRequest:
+      type: object
+      properties:
+        displayName: { type: string, minLength: 2, maxLength: 80 }
+
+    # ===== Tango profile =====
+    TangoRole:
+      type: string
+      enum: [LEADER, FOLLOWER, BOTH]
+
+    TangoLevel:
+      type: string
+      enum: [BEGINNER, INTERMEDIATE, ADVANCED, PRO]
+
+    TangoStyle:
+      type: string
+      enum: [SALON, MILONGUERO, NUEVO, ESCENARIO, MIXTO]
+
+    TangoGoal:
+      type: string
+      enum: [TRAIN, CLASSES, PRACTICE, MILONGA, FESTIVAL, MARATHON, COMPETE, EXHIBITIONS, STAGE, THEATER]
+
+    TangoProfile:
+      type: object
+      required: [userId, iAm, lookingFor, level, searchRadiusKm, showCityOnly]
+      properties:
+        userId: { type: string, format: uuid }
+        cityId: { type: string, format: uuid, nullable: true }
+        countryId: { type: string, format: uuid, nullable: true }
+        iAm: { $ref: "#/components/schemas/TangoRole" }
+        lookingFor: { $ref: "#/components/schemas/TangoRole" }
+        level: { $ref: "#/components/schemas/TangoLevel" }
+        # Si usas estilo único en MVP:
+        style:
+          allOf:
+            - $ref: "#/components/schemas/TangoStyle"
+          nullable: true
+        bio: { type: string, nullable: true, maxLength: 2000 }
+        languages:
+          type: array
+          items: { type: string }
+        searchRadiusKm:
+          type: integer
+          minimum: 1
+          maximum: 500
+        showCityOnly: { type: boolean }
+        createdAt: { type: string, format: date-time, nullable: true }
+        updatedAt: { type: string, format: date-time, nullable: true }
+
+    CreateTangoProfileRequest:
+      type: object
+      required: [iAm, lookingFor, level]
+      properties:
+        cityId: { type: string, format: uuid, nullable: true }
+        countryId: { type: string, format: uuid, nullable: true }
+        iAm: { $ref: "#/components/schemas/TangoRole" }
+        lookingFor: { $ref: "#/components/schemas/TangoRole" }
+        level: { $ref: "#/components/schemas/TangoLevel" }
+        style:
+          allOf:
+            - $ref: "#/components/schemas/TangoStyle"
+          nullable: true
+        bio: { type: string, nullable: true, maxLength: 2000 }
+        languages:
+          type: array
+          items: { type: string }
+          default: []
+        searchRadiusKm:
+          type: integer
+          default: 25
+        showCityOnly:
+          type: boolean
+          default: true
+
+    UpdateTangoProfileRequest:
+      type: object
+      properties:
+        cityId: { type: string, format: uuid, nullable: true }
+        countryId: { type: string, format: uuid, nullable: true }
+        iAm: { $ref: "#/components/schemas/TangoRole" }
+        lookingFor: { $ref: "#/components/schemas/TangoRole" }
+        level: { $ref: "#/components/schemas/TangoLevel" }
+        style: { $ref: "#/components/schemas/TangoStyle" }
+        bio: { type: string, nullable: true, maxLength: 2000 }
+        languages:
+          type: array
+          items: { type: string }
+        searchRadiusKm:
+          type: integer
+          minimum: 1
+          maximum: 500
+        showCityOnly: { type: boolean }
+
+    PublicProfile:
+      type: object
+      required: [user, profile]
+      properties:
+        user:
+          type: object
+          required: [id, displayName]
+          properties:
+            id: { type: string, format: uuid }
+            displayName: { type: string }
+        profile: { $ref: "#/components/schemas/TangoProfile" }
+        mobility:
+          allOf:
+            - $ref: "#/components/schemas/UserMobility"
+          nullable: true
+        goals:
+          type: array
+          items: { $ref: "#/components/schemas/TangoGoal" }
+        styles:
+          type: array
+          items: { $ref: "#/components/schemas/TangoStyle" }
+        activeTrips:
+          type: array
+          items: { $ref: "#/components/schemas/TripPlan" }
+
+    # ===== Mobility / Goals / Styles =====
+    UserMobility:
+      type: object
+      required: [userId, willingLocal, willingNational, willingInternational, tripsVisibleToConnectionsOnly]
+      properties:
+        userId: { type: string, format: uuid }
+        willingLocal: { type: boolean }
+        willingNational: { type: boolean }
+        willingInternational: { type: boolean }
+        tripsVisibleToConnectionsOnly: { type: boolean }
+
+    UpsertMobilityRequest:
+      type: object
+      required: [willingLocal, willingNational, willingInternational, tripsVisibleToConnectionsOnly]
+      properties:
+        willingLocal: { type: boolean }
+        willingNational: { type: boolean }
+        willingInternational: { type: boolean }
+        tripsVisibleToConnectionsOnly: { type: boolean }
+
+    UserGoals:
+      type: object
+      required: [goals]
+      properties:
+        goals:
+          type: array
+          items: { $ref: "#/components/schemas/TangoGoal" }
+
+    ReplaceGoalsRequest:
+      type: object
+      required: [goals]
+      properties:
+        goals:
+          type: array
+          minItems: 0
+          maxItems: 10
+          items: { $ref: "#/components/schemas/TangoGoal" }
+
+    UserStyles:
+      type: object
+      required: [styles]
+      properties:
+        styles:
+          type: array
+          items: { $ref: "#/components/schemas/TangoStyle" }
+
+    ReplaceStylesRequest:
+      type: object
+      required: [styles]
+      properties:
+        styles:
+          type: array
+          minItems: 0
+          maxItems: 5
+          items: { $ref: "#/components/schemas/TangoStyle" }
+
+    # ===== Availability =====
+    AvailabilitySlot:
+      type: object
+      required: [dayOfWeek, startTime, endTime]
+      properties:
+        dayOfWeek:
+          type: integer
+          minimum: 0
+          maximum: 6
+          description: 0=Domingo ... 6=Sábado
+        startTime:
+          type: string
+          pattern: "^([01]\\d|2[0-3]):[0-5]\\d$"
+          example: "19:00"
+        endTime:
+          type: string
+          pattern: "^([01]\\d|2[0-3]):[0-5]\\d$"
+          example: "22:00"
+
+    AvailabilitySlots:
+      type: object
+      required: [slots]
+      properties:
+        slots:
+          type: array
+          items: { $ref: "#/components/schemas/AvailabilitySlot" }
+
+    ReplaceAvailabilityRequest:
+      type: object
+      required: [slots]
+      properties:
+        slots:
+          type: array
+          maxItems: 50
+          items: { $ref: "#/components/schemas/AvailabilitySlot" }
+
+    # ===== Trip Plans =====
+    TripVisibility:
+      type: string
+      enum: [PUBLIC, CONNECTIONS_ONLY]
+
+    TripPlan:
+      type: object
+      required: [id, cityId, startDate, endDate, visibility]
+      properties:
+        id: { type: string, format: uuid }
+        cityId: { type: string, format: uuid }
+        countryId: { type: string, format: uuid, nullable: true }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        visibility: { $ref: "#/components/schemas/TripVisibility" }
+
+    TripPlans:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/TripPlan" }
+
+    CreateTripPlanRequest:
+      type: object
+      required: [cityId, startDate, endDate, visibility]
+      properties:
+        cityId: { type: string, format: uuid }
+        countryId: { type: string, format: uuid, nullable: true }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        visibility: { $ref: "#/components/schemas/TripVisibility" }
+
+    # ===== Search =====
+    ScoreBreakdown:
+      type: object
+      properties:
+        role: { type: integer, minimum: 0, maximum: 25 }
+        level: { type: integer, minimum: 0, maximum: 15 }
+        styles: { type: integer, minimum: 0, maximum: 10 }
+        goals: { type: integer, minimum: 0, maximum: 15 }
+        availability: { type: integer, minimum: 0, maximum: 10 }
+        mobility: { type: integer, minimum: 0, maximum: 15 }
+        social: { type: integer, minimum: 0, maximum: 5 }
+        bonus: { type: integer, minimum: 0, maximum: 5 }
+
+    SearchCandidate:
+      type: object
+      required: [candidateId, displayName, score, scoreBreakdown, whyThisMatch]
+      properties:
+        candidateId: { type: string, format: uuid }
+        displayName: { type: string }
+        cityId: { type: string, format: uuid, nullable: true }
+        iAm: { $ref: "#/components/schemas/TangoRole" }
+        level: { $ref: "#/components/schemas/TangoLevel" }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        scoreBreakdown: { $ref: "#/components/schemas/ScoreBreakdown" }
+        whyThisMatch:
+          type: array
+          items: { type: string }
+
+    SearchResponse:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/SearchCandidate" }
+        total: { type: integer }
+
+    # ===== Connections =====
+    ConnectionStatus:
+      type: string
+      enum: [PENDING, ACCEPTED, REJECTED, BLOCKED]
+
+    Connection:
+      type: object
+      required: [id, requesterId, addresseeId, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        requesterId: { type: string, format: uuid }
+        addresseeId: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/ConnectionStatus" }
+        createdAt: { type: string, format: date-time }
+        respondedAt: { type: string, format: date-time, nullable: true }
+
+    Connections:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Connection" }
+
+    CreateConnectionRequest:
+      type: object
+      required: [addresseeId]
+      properties:
+        addresseeId: { type: string, format: uuid }
+
+    # ===== Messages =====
+    Message:
+      type: object
+      required: [id, connectionId, senderId, body, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        connectionId: { type: string, format: uuid }
+        senderId: { type: string, format: uuid }
+        body: { type: string, minLength: 1, maxLength: 4000 }
+        createdAt: { type: string, format: date-time }
+
+    Messages:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Message" }
+
+    SendMessageRequest:
+      type: object
+      required: [body]
+      properties:
+        body: { type: string, minLength: 1, maxLength: 4000 }
+
+    # ===== Events =====
+    EventType:
+      type: string
+      enum: [MILONGA, PRACTICA, CLASE, WORKSHOP, FESTIVAL, MARATON, CONCIERTO]
+
+    ModerationStatus:
+      type: string
+      enum: [DRAFT, PENDING_REVIEW, APPROVED, REJECTED, ARCHIVED]
+
+    Event:
+      type: object
+      required: [id, title, type, startsAt, status]
+      properties:
+        id: { type: string, format: uuid }
+        organizerId: { type: string, format: uuid, nullable: true }
+        venueId: { type: string, format: uuid, nullable: true }
+        cityId: { type: string, format: uuid, nullable: true }
+        countryId: { type: string, format: uuid, nullable: true }
+        title: { type: string }
+        type: { $ref: "#/components/schemas/EventType" }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, nullable: true }
+        description: { type: string, nullable: true }
+        levelHint: { $ref: "#/components/schemas/TangoLevel" }
+        externalUrl: { type: string, nullable: true }
+        status: { $ref: "#/components/schemas/ModerationStatus" }
+        createdBy: { type: string, format: uuid, nullable: true }
+        reviewedBy: { type: string, format: uuid, nullable: true }
+        reviewedAt: { type: string, format: date-time, nullable: true }
+
+    Events:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Event" }
+        total: { type: integer }
+
+    CreateEventRequest:
+      type: object
+      required: [title, type, startsAt]
+      properties:
+        organizerId: { type: string, format: uuid, nullable: true }
+        venueId: { type: string, format: uuid, nullable: true }
+        cityId: { type: string, format: uuid, nullable: true }
+        countryId: { type: string, format: uuid, nullable: true }
+        title: { type: string, minLength: 3, maxLength: 200 }
+        type: { $ref: "#/components/schemas/EventType" }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, nullable: true }
+        description: { type: string, nullable: true, maxLength: 8000 }
+        levelHint: { $ref: "#/components/schemas/TangoLevel" }
+        externalUrl: { type: string, nullable: true }
+
+    UpdateEventRequest:
+      type: object
+      properties:
+        title: { type: string, minLength: 3, maxLength: 200 }
+        type: { $ref: "#/components/schemas/EventType" }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, nullable: true }
+        description: { type: string, nullable: true, maxLength: 8000 }
+        levelHint: { $ref: "#/components/schemas/TangoLevel" }
+        externalUrl: { type: string, nullable: true }
+
+    # ===== Moderation =====
+    ReportStatus:
+      type: string
+      enum: [PENDING_REVIEW, APPROVED, REJECTED, ARCHIVED]
+
+    Report:
+      type: object
+      required: [id, reason, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        reporterId: { type: string, format: uuid, nullable: true }
+        reportedUserId: { type: string, format: uuid, nullable: true }
+        reason: { type: string }
+        details: { type: string, nullable: true }
+        status: { $ref: "#/components/schemas/ReportStatus" }
+        reviewedBy: { type: string, format: uuid, nullable: true }
+        reviewedAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+
+    Reports:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Report" }
+        total: { type: integer }
+
+    UpdateReportRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { $ref: "#/components/schemas/ReportStatus" }
+        note: { type: string, nullable: true }
+
+    # ===== Admin =====
+    ChangeRoleRequest:
+      type: object
+      required: [role]
+      properties:
+        role: { $ref: "#/components/schemas/UserRole" }
+
+    AuditLog:
+      type: object
+      required: [id, action, entityType, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        actorUserId: { type: string, format: uuid, nullable: true }
+        action: { type: string }
+        entityType: { type: string }
+        entityId: { type: string, format: uuid, nullable: true }
+        metadata:
+          type: object
+          additionalProperties: true
+        createdAt: { type: string, format: date-time }
+
+    AuditLogs:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/AuditLog" }
+        total: { type: integer }

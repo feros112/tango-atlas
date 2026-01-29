@@ -5,7 +5,8 @@ import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { EventsFilter } from "@/components/events/event-filters"
 import { EventCard } from "@/components/events/event-card"
-import { Calendar, MapPin, Loader2, Music2, Search } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Calendar, MapPin, Loader2, Music2, Search, Plus, Heart } from "lucide-react"
 import { format, isToday, isTomorrow, startOfDay } from "date-fns"
 import { es } from "date-fns/locale"
 import { cn } from "@/lib/utils"
@@ -64,19 +65,26 @@ export default function EventsPage() {
             <main className="flex-1 container mx-auto max-w-2xl px-4 py-8">
 
                 {/* Header Section */}
-                <div className="mb-8 space-y-4">
+                <div className="mb-10 space-y-6">
                     <div className="flex items-center justify-between">
-                        <h1 className="text-3xl font-serif text-white tracking-tight">Agenda Cultural</h1>
-                        <button className="flex items-center gap-1.5 text-xs text-gold font-bold tracking-widest uppercase hover:opacity-80 transition-opacity">
-                            <MapPin className="w-3.5 h-3.5" />
-                            Buenos Aires
-                        </button>
+                        <div>
+                            <h1 className="text-4xl font-serif text-white tracking-tight">Agenda Cultural</h1>
+                            <p className="text-gray-500 text-sm mt-1 flex items-center gap-1.5">
+                                <MapPin className="w-3.5 h-3.5 text-burgundy" />
+                                Buenos Aires, Argentina
+                            </p>
+                        </div>
+                        <Button variant="gold" className="gap-2 shadow-lg shadow-gold/10 hidden sm:flex">
+                            <Plus className="w-4 h-4" /> Publicar Evento
+                        </Button>
                     </div>
 
-                    <EventsFilter
-                        activeCategory={activeCategory}
-                        onCategoryChange={setActiveCategory}
-                    />
+                    <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+                        <EventsFilter
+                            activeCategory={activeCategory}
+                            onCategoryChange={setActiveCategory}
+                        />
+                    </div>
                 </div>
 
                 {loading ? (

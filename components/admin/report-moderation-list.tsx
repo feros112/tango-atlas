@@ -4,13 +4,11 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
-    AlertTriangle,
     Gavel,
-    ShieldAlert,
     CheckCircle2,
     Loader2,
-    UserX,
-    MessageSquare
+    MessageSquare,
+    Eye
 } from "lucide-react"
 
 export function ReportModerationList() {
@@ -67,7 +65,7 @@ export function ReportModerationList() {
                                 <h4 className="text-white text-lg font-medium">
                                     {report.reporter.name} <span className="text-gray-500 font-light text-sm">reportó a</span> {report.target.name}
                                 </h4>
-                                <p className="text-sm text-gray-400 mt-1 italic">"{report.reason}"</p>
+                                <p className="text-sm text-gray-400 mt-1 italic">&ldquo;{report.reason}&rdquo;</p>
                             </div>
 
                             <div className="flex items-center gap-4 text-xs text-gray-600">
@@ -80,27 +78,28 @@ export function ReportModerationList() {
 
                         <div className="flex flex-wrap gap-2">
                             <Button
-                                variant="ghost"
+                                variant="outline"
                                 size="sm"
-                                className="text-gray-400 hover:text-white"
-                                onClick={() => resolveReport(report.id, 'dismiss')}
+                                className="border-white/10 text-gray-400 hover:text-white"
+                                onClick={() => resolveReport(report.id, 'review')}
                             >
-                                Descartar
+                                <Eye className="w-4 h-4 mr-2" /> Revisar
                             </Button>
                             <Button
                                 variant="outline"
                                 size="sm"
-                                className="border-burgundy/30 text-burgundy hover:bg-burgundy/10"
-                                onClick={() => resolveReport(report.id, 'ban')}
+                                className="border-blue-500/30 text-blue-400 hover:bg-blue-500/10"
+                                onClick={() => resolveReport(report.id, 'resolve')}
                             >
-                                <UserX className="w-4 h-4 mr-2" /> Banear Usuario
+                                <CheckCircle2 className="w-4 h-4 mr-2" /> Resolver
                             </Button>
                             <Button
-                                variant="gold"
+                                variant="destructive"
                                 size="sm"
-                                onClick={() => resolveReport(report.id, 'warn')}
+                                className="bg-burgundy hover:bg-burgundy/90"
+                                onClick={() => resolveReport(report.id, 'sanction')}
                             >
-                                <ShieldAlert className="w-4 h-4 mr-2" /> Advertir
+                                <Gavel className="w-4 h-4 mr-2" /> Sancionar
                             </Button>
                         </div>
                     </div>

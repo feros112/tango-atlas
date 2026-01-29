@@ -1,4 +1,5 @@
-const { PrismaClient } = require('@prisma/client');
+import { PrismaClient } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 
 // Using standard client for SQLite (no adapter needed)
 const prisma = new PrismaClient({
@@ -46,12 +47,10 @@ async function main() {
         }
     }
 
-    const bcrypt = require('bcryptjs');
 
     // ... (inside main)
     // 2. Create an Admin User (for development)
-    const adminEmail = "admin@tangoatlas.com";
-    const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
+    const adminEmail = "admin@tangobuddy.com";
     const hashedPassword = await bcrypt.hash("admin123", 10);
 
     // Upsert Admin to ensure latest data/password
@@ -181,7 +180,7 @@ async function main() {
 
     // 6. Seed Events & Moderation (Mission 6 Verification)
     const organizer = await prisma.user.findUnique({ where: { email: "maria@test.com" } });
-    const admin = await prisma.user.findUnique({ where: { email: "admin@tangoatlas.com" } });
+    const admin = await prisma.user.findUnique({ where: { email: "admin@tangobuddy.com" } });
 
     if (organizer && bsas && admin) {
         // 1. Create Pending Event

@@ -1,0 +1,158 @@
+{
+    "name": "Clawdbot - Tango Buddy Ingest (Events)",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [
+                        {
+                            "field": "cronExpression",
+                            "expression": "0 6 * * *"
+                        }
+                    ]
+                }
+            },
+            "id": "7a3b1c2d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+            "name": "Schedule (6 AM Daily)",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.1,
+            "position": [
+                380,
+                240
+            ]
+        },
+        {
+            "parameters": {
+                "url": "https://www.hoy-milonga.com/berlin/en",
+                "options": {
+                    "headerParametersUI": {
+                        "parameter": [
+                            {
+                                "name": "User-Agent",
+                                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                            }
+                        ]
+                    }
+                }
+            },
+            "id": "e1f2a3b4-c5d6-e7f8-g9h0-i1j2k3l4m5n6",
+            "name": "Scrape Hoy-Milonga",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                600,
+                240
+            ]
+        },
+        {
+            "parameters": {
+                "modelDescription": "Extracts tango events from HTML and returns a clean JSON array.",
+                "prompt": "Analyze the following HTML content from a tango agenda. Extract all milongas, classes, and festivals. For each event, provide a JSON object with: title, type, startsAt (ISO format, assume current year if not specified), description, venueName, and venueAddress. \n\nImportant: Format strictly as a JSON array named 'events'.\n\nContent:\n{{ $node[\"Scrape Hoy-Milonga\"].json[\"data\"] }}",
+                "options": {
+                    "temperature": 0.3
+                }
+            },
+            "id": "k1l2m3n4-o5p6-q7r8-s9t0-u1v2w3x4y5z6",
+            "name": "AI Agent (Extract Events)",
+            "type": "n8n-nodes-base.openAi",
+            "typeVersion": 1.2,
+            "position": [
+                820,
+                240
+            ],
+            "credentials": {
+                "openAiApi": {
+                    "id": "YOUR_OPENAI_CREDENTIAL_ID"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://tangobuddy.com/api/clawdbot/ingest-event",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "bodyParametersUI": {
+                    "parameter": [
+                        {
+                            "name": "title",
+                            "value": "={{ $json.title }}"
+                        },
+                        {
+                            "name": "type",
+                            "value": "={{ $json.type }}"
+                        },
+                        {
+                            "name": "startsAt",
+                            "value": "={{ $json.startsAt }}"
+                        },
+                        {
+                            "name": "description",
+                            "value": "={{ $json.description }}"
+                        },
+                        {
+                            "name": "venueName",
+                            "value": "={{ $json.venueName }}"
+                        },
+                        {
+                            "name": "venueAddress",
+                            "value": "={{ $json.venueAddress }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6",
+            "name": "Push to Tango Buddy API",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                1040,
+                240
+            ],
+            "credentials": {
+                "httpHeaderAuth": {
+                    "id": "YOUR_TANGO_BUDDY_AUTH_ID"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Schedule (6 AM Daily)": {
+            "main": [
+                [
+                    {
+                        "node": "Scrape Hoy-Milonga",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Scrape Hoy-Milonga": {
+            "main": [
+                [
+                    {
+                        "node": "AI Agent (Extract Events)",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "AI Agent (Extract Events)": {
+            "main": [
+                [
+                    {
+                        "node": "Push to Tango Buddy API",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {}
+}

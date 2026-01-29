@@ -4,8 +4,8 @@ import Link from "next/link"
 import { Shield, CheckCircle2 } from "lucide-react"
 
 export const metadata = {
-    title: "Do Not Sell My Personal Information | TangoAtlas",
-    description: "Your California privacy rights and how TangoAtlas handles your personal information under CCPA.",
+    title: "Do Not Sell My Personal Information | Tango Buddy",
+    description: "Your California privacy rights and how Tango Buddy handles your personal information under CCPA.",
 }
 
 export default function DoNotSellPage() {
@@ -41,7 +41,7 @@ export default function DoNotSellPage() {
                                     Buenas Noticias: No Vendemos Tu Información
                                 </h2>
                                 <p className="text-gray-300 mb-0">
-                                    TangoAtlas <strong>NO vende</strong> tu información personal a terceros.
+                                    Tango Buddy <strong>NO vende</strong> tu información personal a terceros.
                                     Nunca lo hemos hecho y nunca lo haremos. Tu privacidad es fundamental para nuestra misión.
                                 </p>
                             </div>
@@ -53,8 +53,8 @@ export default function DoNotSellPage() {
                         <h2 className="text-2xl font-serif text-white mb-4">¿Qué Significa Esto?</h2>
                         <p className="text-gray-300">
                             Bajo la Ley de Privacidad del Consumidor de California (CCPA), tienes el derecho de
-                            optar por no participar en la "venta" de tu información personal. Sin embargo,
-                            <strong className="text-gold"> TangoAtlas no participa en ninguna actividad que constituya una "venta"
+                            optar por no participar en la &quot;venta&quot; de tu información personal. Sin embargo,
+                            <strong className="text-gold"> Tango Buddy no participa en ninguna actividad que constituya una &quot;venta&quot;
                                 bajo la CCPA</strong>.
                         </p>
                     </section>
@@ -113,7 +113,7 @@ export default function DoNotSellPage() {
                             <div className="flex items-start gap-3">
                                 <span className="text-rose-500 text-xl">❌</span>
                                 <p className="text-gray-300 mb-0">
-                                    <strong>NO rastreamos</strong> tu actividad fuera de TangoAtlas para publicidad
+                                    <strong>NO rastreamos</strong> tu actividad fuera de Tango Buddy para publicidad
                                 </p>
                             </div>
                         </div>
@@ -171,12 +171,12 @@ export default function DoNotSellPage() {
                                 </li>
                                 <li className="text-gray-300">
                                     <strong className="text-gold">Email:</strong>{" "}
-                                    <a href="mailto:privacy@tangoatlas.com" className="text-gold hover:underline">
-                                        privacy@tangoatlas.com
+                                    <a href="mailto:privacy@tangobuddy.com" className="text-gold hover:underline">
+                                        privacy@tangobuddy.com
                                     </a>
                                 </li>
                                 <li className="text-gray-300">
-                                    <strong className="text-gold">Correo Postal:</strong> TangoAtlas Privacy Team,
+                                    <strong className="text-gold">Correo Postal:</strong> Tango Buddy Privacy Team,
                                     [Dirección a definir]
                                 </li>
                             </ul>
@@ -214,8 +214,8 @@ export default function DoNotSellPage() {
                         <div className="bg-secondary/30 border border-white/10 rounded-lg p-4 mt-4">
                             <p className="text-gray-300 mb-2">
                                 <strong className="text-white">Email de Privacidad:</strong>{" "}
-                                <a href="mailto:privacy@tangoatlas.com" className="text-gold hover:underline">
-                                    privacy@tangoatlas.com
+                                <a href="mailto:privacy@tangobuddy.com" className="text-gold hover:underline">
+                                    privacy@tangobuddy.com
                                 </a>
                             </p>
                             <p className="text-gray-300 mb-0">
@@ -264,7 +264,7 @@ export default function DoNotSellPage() {
                             >
                                 <h4 className="text-gold font-medium mb-1">Términos de Servicio</h4>
                                 <p className="text-gray-400 text-sm mb-0">
-                                    Términos y condiciones de uso de TangoAtlas
+                                    Términos y condiciones de uso de Tango Buddy
                                 </p>
                             </Link>
                         </div>

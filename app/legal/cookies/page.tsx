@@ -35,7 +35,7 @@ export default function CookiesPage() {
                             <h2 className="text-2xl font-serif text-white mb-4">¿Qué son las Cookies?</h2>
                             <p className="text-gray-400 leading-relaxed">
                                 Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web.
-                                Nos ayudan a recordar tus preferencias, mejorar tu experiencia y entender cómo usas TangoAtlas.
+                                Nos ayudan a recordar tus preferencias, mejorar tu experiencia y entender cómo usas Tango Buddy.
                             </p>
                         </section>
 
@@ -85,7 +85,7 @@ export default function CookiesPage() {
                                         Cookies de Análisis (Opcionales)
                                     </h3>
                                     <p className="text-gray-400 text-sm mb-3">
-                                        Nos ayudan a entender cómo usas TangoAtlas para mejorar el producto.
+                                        Nos ayudan a entender cómo usas Tango Buddy para mejorar el producto.
                                     </p>
                                     <ul className="list-disc list-inside text-gray-400 space-y-1 text-sm">
                                         <li><strong className="text-white">Google Analytics:</strong> Análisis de tráfico (anonimizado)</li>
@@ -103,7 +103,7 @@ export default function CookiesPage() {
                                         Cookies de Marketing (NO USAMOS)
                                     </h3>
                                     <p className="text-gray-400 text-sm">
-                                        <strong>TangoAtlas NO usa cookies de marketing o publicidad de terceros.</strong>
+                                        <strong>Tango Buddy NO usa cookies de marketing o publicidad de terceros.</strong>
                                         No rastreamos tu actividad fuera de nuestra plataforma ni compartimos datos con anunciantes.
                                     </p>
                                 </div>
@@ -136,7 +136,7 @@ export default function CookiesPage() {
                                             <td className="py-3 px-4">Sesión</td>
                                         </tr>
                                         <tr className="border-b border-white/5">
-                                            <td className="py-3 px-4 font-mono text-xs">tangoatlas-preferences</td>
+                                            <td className="py-3 px-4 font-mono text-xs">tangobuddy-preferences</td>
                                             <td className="py-3 px-4">Preferencias UI</td>
                                             <td className="py-3 px-4">Funcional</td>
                                             <td className="py-3 px-4">1 año</td>
@@ -161,7 +161,7 @@ export default function CookiesPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">Cómo Gestionar Cookies</h2>
 
-                            <h3 className="text-xl text-gold mb-3">Desde TangoAtlas</h3>
+                            <h3 className="text-xl text-gold mb-3">Desde Tango Buddy</h3>
                             <p className="text-gray-400 leading-relaxed mb-4">
                                 Puedes gestionar tus preferencias de cookies en cualquier momento:
                             </p>
@@ -184,7 +184,7 @@ export default function CookiesPage() {
 
                             <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 mt-4">
                                 <p className="text-amber-400 text-sm">
-                                    <strong>⚠️ Nota:</strong> Si bloqueas todas las cookies, algunas funciones de TangoAtlas
+                                    <strong>⚠️ Nota:</strong> Si bloqueas todas las cookies, algunas funciones de Tango Buddy
                                     pueden no funcionar correctamente (ej: no podrás mantener tu sesión iniciada).
                                 </p>
                             </div>
@@ -193,7 +193,7 @@ export default function CookiesPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">Do Not Track (DNT)</h2>
                             <p className="text-gray-400 leading-relaxed">
-                                Respetamos la señal "Do Not Track" de tu navegador. Si tienes DNT activado,
+                                Respetamos la señal &quot;Do Not Track&quot; de tu navegador. Si tienes DNT activado,
                                 no usaremos cookies de análisis ni tracking de terceros.
                             </p>
                         </section>
@@ -202,7 +202,7 @@ export default function CookiesPage() {
                             <h2 className="text-2xl font-serif text-white mb-4">Actualizaciones</h2>
                             <p className="text-gray-400 leading-relaxed">
                                 Podemos actualizar esta política ocasionalmente para reflejar cambios en nuestro uso de cookies.
-                                La fecha de "Última actualización" al inicio indica cuándo fue modificada por última vez.
+                                La fecha de &quot;Última actualización&quot; al inicio indica cuándo fue modificada por última vez.
                             </p>
                         </section>
 
@@ -212,7 +212,7 @@ export default function CookiesPage() {
                                 Si tienes preguntas sobre nuestro uso de cookies:
                             </p>
                             <p className="text-gold">
-                                Email: <a href="mailto:[email protected]" className="hover:underline">[email protected]</a>
+                                Email: <a href="mailto:support@tangobuddy.com" className="hover:underline">support@tangobuddy.com</a>
                             </p>
                         </section>
 

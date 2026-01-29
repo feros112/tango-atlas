@@ -49,7 +49,11 @@ export function RegisterForm() {
         setError(null)
 
         try {
-            const { disclaimer, ...registerData } = values; // Disclaimer is UI only for now
+            const registerData = {
+                name: values.name,
+                email: values.email,
+                password: values.password
+            };
             const res = await fetch("/api/auth/register", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -78,7 +82,7 @@ export function RegisterForm() {
                 router.refresh()
             }
 
-        } catch (e) {
+        } catch {
             setError("Algo salió mal. Inténtalo de nuevo.")
             setLoading(false)
         }
@@ -89,8 +93,9 @@ export function RegisterForm() {
         setError(null)
         try {
             await signIn("google", { callbackUrl: "/onboarding" })
-        } catch (error) {
+        } catch {
             setError("Error al registrarse con Google")
+        } finally {
             setGoogleLoading(false)
         }
     }
@@ -197,7 +202,7 @@ export function RegisterForm() {
                                 </FormControl>
                                 <div className="space-y-1 leading-none">
                                     <FormLabel className="text-xs font-medium text-gray-300 cursor-pointer">
-                                        Entiendo que TangoAtlas <span className="text-white font-bold underline decoration-burgundy">no es una app de citas</span>.
+                                        Entiendo que Tango Buddy <span className="text-white font-bold underline decoration-burgundy">no es una app de citas</span>.
                                         Es una red profesional y social para bailar tango.
                                     </FormLabel>
                                 </div>

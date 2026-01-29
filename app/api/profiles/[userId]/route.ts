@@ -14,8 +14,21 @@ export async function GET(req: Request, { params }: { params: Promise<{ userId: 
         where: { userId },
         include: {
             user: {
-                select: { id: true, name: true, image: true, isActive: true, subscriptionTier: true }
-            }
+                include: {
+                    mobility: true,
+                    goals: true,
+                    stylesList: true,
+                    tripPlans: {
+                        include: {
+                            city: true
+                        },
+                        orderBy: {
+                            startDate: 'asc'
+                        }
+                    }
+                }
+            },
+            city: true
         }
     });
 

@@ -24,6 +24,14 @@ export async function GET(
                             }
                         }
                     }
+                },
+                reviews: {
+                    orderBy: { createdAt: "desc" },
+                    include: {
+                        author: {
+                            select: { name: true, image: true }
+                        }
+                    }
                 }
             }
         });

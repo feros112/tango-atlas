@@ -13,14 +13,20 @@ import {
     ChevronRight,
     Loader2,
     MessageSquare,
-    AlertCircle
+    AlertCircle,
+    Star
 } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { useToast } from "@/components/ui/toast-provider"
+import { ReviewModal } from "@/components/marketplace/review-modal"
 
 export default function MyBookingsPage() {
+    const { showToast } = useToast()
     const [bookings, setBookings] = useState<any[]>([])
     const [loading, setLoading] = useState(true)
+    const [reviewModalOpen, setReviewModalOpen] = useState(false)
+    const [selectedBooking, setSelectedBooking] = useState<{ id: string, title: string } | null>(null)
 
     useEffect(() => {
         fetchBookings()
@@ -38,6 +44,11 @@ export default function MyBookingsPage() {
         } finally {
             setLoading(false)
         }
+    }
+
+    const handleReviewClick = (booking: any) => {
+        setSelectedBooking({ id: booking.id, title: booking.service.title })
+        setReviewModalOpen(true)
     }
 
     const getStatusColor = (status: string) => {
@@ -94,8 +105,12 @@ export default function MyBookingsPage() {
 
                                             <div className="p-6 flex-1 flex flex-col md:flex-row md:items-center justify-between gap-6">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="w-12 h-12 rounded-xl bg-gold/5 flex items-center justify-center border border-gold/10 group-hover:bg-gold/10 transition-colors">
-                                                        <Briefcase className="w-6 h-6 text-gold" />
+                                                    <div className="w-12 h-12 rounded-xl bg-gold/5 flex items-center justify-center border border-gold/10 group-hover:bg-gold/10 transition-colors overflow-hidden">
+                                                        {booking.service.user.image ? (
+                                                            <img src={booking.service.user.image} alt={booking.service.user.name} className="w-full h-full object-cover" />
+                                                        ) : (
+                                                            <Briefcase className="w-6 h-6 text-gold" />
+                                                        )}
                                                     </div>
                                                     <div>
                                                         <h3 className="text-white font-bold group-hover:text-gold transition-colors">{booking.service.title}</h3>
@@ -106,22 +121,30 @@ export default function MyBookingsPage() {
                                                     </div>
                                                 </div>
 
-                                                <div className="flex items-center justify-between md:justify-end gap-6">
+                                                <div className="flex flex-col md:items-end gap-3">
+                                                    <div className="flex items-center gap-2">
+                                                        <Badge className={cn("px-3 py-1 border font-bold text-[10px] uppercase tracking-tighter", getStatusColor(booking.status))}>
+                                                            {getStatusText(booking.status)}
+                                                        </Badge>
+                                                        {booking.review ? (
+                                                            <Badge variant="outline" className="border-gold/30 text-gold bg-gold/5 text-[10px] uppercase tracking-tighter gap-1">
+                                                                <Star className="w-3 h-3 fill-gold" /> {booking.review.rating}
+                                                            </Badge>
+                                                        ) : booking.status === "CONFIRMED" && (
+                                                            <Button
+                                                                variant="ghost"
+                                                                className="h-7 text-[10px] uppercase text-gold hover:text-white"
+                                                                onClick={() => handleReviewClick(booking)}
+                                                            >
+                                                                Calificar
+                                                            </Button>
+                                                        )}
+                                                    </div>
+
                                                     <div className="text-right hidden sm:block">
                                                         <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Solicitado el</p>
                                                         <p className="text-xs text-white">{new Date(booking.createdAt).toLocaleDateString()}</p>
                                                     </div>
-
-                                                    <Badge className={cn("px-3 py-1 border font-bold text-[10px] uppercase tracking-tighter", getStatusColor(booking.status))}>
-                                                        {getStatusText(booking.status)}
-                                                    </Badge>
-
-                                                    <Link
-                                                        href={`/marketplace/bookings/${booking.id}`}
-                                                        className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-charcoal transition-all"
-                                                    >
-                                                        <ChevronRight className="w-5 h-5" />
-                                                    </Link>
                                                 </div>
                                             </div>
                                         </div>
@@ -134,9 +157,9 @@ export default function MyBookingsPage() {
                     <div className="bg-burgundy/5 border border-burgundy/10 p-6 rounded-2xl flex gap-4">
                         <AlertCircle className="w-6 h-6 text-burgundy flex-shrink-0" />
                         <div className="space-y-1">
-                            <h4 className="text-xs font-bold text-white uppercase tracking-widest">Atención</h4>
+                            <h4 className="text-xs font-bold text-white uppercase tracking-widest">Nota sobre Pagos</h4>
                             <p className="text-xs text-gray-500 leading-relaxed">
-                                Los pagos no se procesan en la plataforma aún. Acuerda el método de pago directamente con el profesional una vez confirmada la reserva.
+                                Los pagos realizados a través de la plataforma están asegurados. El profesional recibirá sus fondos una vez completado el servicio.
                             </p>
                         </div>
                     </div>
@@ -145,6 +168,16 @@ export default function MyBookingsPage() {
             </main>
 
             <Footer />
+
+            {selectedBooking && (
+                <ReviewModal
+                    isOpen={reviewModalOpen}
+                    onClose={() => setReviewModalOpen(false)}
+                    bookingId={selectedBooking.id}
+                    serviceTitle={selectedBooking.title}
+                    onSuccess={fetchBookings}
+                />
+            )}
         </div>
     )
 }

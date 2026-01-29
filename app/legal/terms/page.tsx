@@ -27,7 +27,7 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">1. Aceptación de los Términos</h2>
                             <p className="text-gray-400 leading-relaxed">
-                                Al acceder y utilizar TangoAtlas ("la Plataforma"), aceptas estar legalmente vinculado por estos Términos de Servicio.
+                                Al acceder y utilizar Tango Buddy (&quot;la Plataforma&quot;), aceptas estar legalmente vinculado por estos Términos de Servicio.
                                 Si no estás de acuerdo con alguna parte de estos términos, no debes usar la Plataforma.
                             </p>
                         </section>
@@ -35,14 +35,14 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">2. Descripción del Servicio</h2>
                             <p className="text-gray-400 leading-relaxed mb-4">
-                                TangoAtlas es una plataforma digital diseñada exclusivamente para conectar bailarines de tango,
+                                Tango Buddy es una plataforma digital diseñada exclusivamente para conectar bailarines de tango,
                                 facilitar el descubrimiento de eventos de tango y proporcionar un marketplace para servicios profesionales
                                 relacionados con el tango.
                             </p>
                             <div className="bg-burgundy/10 border border-burgundy/20 rounded-xl p-6">
                                 <p className="text-gold font-bold mb-2">⚠️ Declaración Importante</p>
                                 <p className="text-gray-300 text-sm">
-                                    <strong>TangoAtlas NO es una aplicación de citas, ligue o relaciones románticas.</strong>
+                                    <strong>Tango Buddy NO es una aplicación de citas, ligue o relaciones románticas.</strong>
                                     Cualquier uso con fines ajenos al baile de tango puede resultar en la suspensión o eliminación de tu cuenta.
                                 </p>
                             </div>
@@ -51,7 +51,7 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">3. Elegibilidad</h2>
                             <p className="text-gray-400 leading-relaxed">
-                                Debes tener al menos 18 años de edad para usar TangoAtlas. Al registrarte, declaras y garantizas
+                                Debes tener al menos 18 años de edad para usar Tango Buddy. Al registrarte, declaras y garantizas
                                 que tienes la edad legal requerida y la capacidad legal para aceptar estos términos.
                             </p>
                         </section>
@@ -69,7 +69,7 @@ export default function TermsPage() {
 
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">5. Uso Aceptable</h2>
-                            <p className="text-gray-400 leading-relaxed mb-4">Al usar TangoAtlas, aceptas NO:</p>
+                            <p className="text-gray-400 leading-relaxed mb-4">Al usar Tango Buddy, aceptas NO:</p>
                             <ul className="list-disc list-inside text-gray-400 space-y-2">
                                 <li>Usar la Plataforma para fines románticos, sexuales o de citas</li>
                                 <li>Acosar, intimidar o amenazar a otros usuarios</li>
@@ -85,7 +85,7 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">6. Contenido del Usuario</h2>
                             <p className="text-gray-400 leading-relaxed mb-4">
-                                Al publicar contenido en TangoAtlas (perfiles, mensajes, eventos, servicios), otorgas a TangoAtlas
+                                Al publicar contenido en Tango Buddy (perfiles, mensajes, eventos, servicios), otorgas a Tango Buddy
                                 una licencia mundial, no exclusiva, libre de regalías para usar, reproducir, modificar y distribuir
                                 dicho contenido con el propósito de operar y mejorar la Plataforma.
                             </p>
@@ -98,7 +98,7 @@ export default function TermsPage() {
                             <h2 className="text-2xl font-serif text-white mb-4">7. Propiedad Intelectual</h2>
                             <p className="text-gray-400 leading-relaxed">
                                 Todos los derechos de propiedad intelectual en la Plataforma, incluyendo pero no limitado a
-                                diseño, código, marcas y contenido, son propiedad de TangoAtlas o sus licenciantes.
+                                diseño, código, marcas y contenido, son propiedad de Tango Buddy o sus licenciantes.
                                 No puedes copiar, modificar o distribuir ninguna parte de la Plataforma sin autorización expresa.
                             </p>
                         </section>
@@ -120,7 +120,7 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">9. Moderación y Suspensión</h2>
                             <p className="text-gray-400 leading-relaxed mb-4">
-                                TangoAtlas se reserva el derecho de moderar contenido, suspender o eliminar cuentas que violen
+                                Tango Buddy se reserva el derecho de moderar contenido, suspender o eliminar cuentas que violen
                                 estos términos o nuestro Código de Conducta. Las decisiones de moderación son finales.
                             </p>
                             <p className="text-gray-400 leading-relaxed">
@@ -131,7 +131,7 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">10. Limitación de Responsabilidad</h2>
                             <p className="text-gray-400 leading-relaxed mb-4">
-                                TangoAtlas se proporciona "tal cual" sin garantías de ningún tipo. No somos responsables de:
+                                Tango Buddy se proporciona &quot;tal cual&quot; sin garantías de ningún tipo. No somos responsables de:
                             </p>
                             <ul className="list-disc list-inside text-gray-400 space-y-2">
                                 <li>Interacciones entre usuarios fuera de la Plataforma</li>
@@ -147,7 +147,7 @@ export default function TermsPage() {
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">11. Indemnización</h2>
                             <p className="text-gray-400 leading-relaxed">
-                                Aceptas indemnizar y eximir de responsabilidad a TangoAtlas de cualquier reclamo, pérdida o daño
+                                Aceptas indemnizar y eximir de responsabilidad a Tango Buddy de cualquier reclamo, pérdida o daño
                                 que surja de tu uso de la Plataforma o violación de estos términos.
                             </p>
                         </section>
@@ -188,7 +188,7 @@ export default function TermsPage() {
                                 Para preguntas sobre estos términos, contáctanos en:
                             </p>
                             <p className="text-gold mt-2">
-                                Email: <a href="mailto:[email protected]" className="hover:underline">[email protected]</a>
+                                Email: <a href="mailto:hola@tangobuddy.com" className="hover:underline">hola@tangobuddy.com</a>
                             </p>
                         </section>
 

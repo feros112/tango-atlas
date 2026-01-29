@@ -6,9 +6,8 @@ import { Footer } from "@/components/layout/Footer"
 import { ServiceCard } from "@/components/marketplace/service-card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { Search, SlidersHorizontal, Loader2, Sparkles, GraduationCap, Disc, Camera, Map, Clock } from "lucide-react"
+import { SlidersHorizontal, Loader2, Sparkles, GraduationCap, Disc, Camera, Map, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { SkeletonServiceCard } from "@/components/ui/skeleton"
 
 import { useSession } from "next-auth/react"
 
@@ -67,14 +66,19 @@ export default function MarketplacePage() {
                 <div className="max-w-6xl mx-auto space-y-12">
 
                     {/* Header Section */}
-                    <div className="text-center space-y-4">
-                        <Badge variant="gold" className="text-[10px] uppercase font-bold px-3 py-1">Marketplace</Badge>
-                        <h1 className="text-4xl md:text-5xl font-serif text-white tracking-tight">
-                            Servicios Profesionales de <span className="text-gold italic">Tango</span>
-                        </h1>
-                        <p className="text-gray-500 max-w-2xl mx-auto text-sm">
-                            Encuentra a los mejores maestros, DJs y profesionales para elevar tu experiencia milonguera.
-                        </p>
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div className="text-center md:text-left space-y-4">
+                            <Badge variant="gold" className="text-[10px] uppercase font-bold px-3 py-1">Marketplace</Badge>
+                            <h1 className="text-4xl md:text-5xl font-serif text-white tracking-tight">
+                                Servicios Profesionales de <span className="text-gold italic">Tango</span>
+                            </h1>
+                            <p className="text-gray-500 max-w-2xl text-sm">
+                                Encuentra a los mejores maestros, DJs y profesionales para elevar tu experiencia milonguera.
+                            </p>
+                        </div>
+                        <Button variant="gold" className="font-bold h-12 px-8 rounded-xl shadow-lg shadow-gold/10" asChild>
+                            <Link href="/marketplace/new">Publicar Servicio</Link>
+                        </Button>
                     </div>
 
                     {/* Category Filter Bar */}

@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import {
-    ChevronLeft,
     Loader2,
     Sparkles,
     CheckCircle2,
@@ -17,7 +16,6 @@ import {
     Globe,
     ArrowRight
 } from "lucide-react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 
@@ -82,7 +80,7 @@ export default function ProfessionalOnboardingPage() {
                     </div>
                     <h1 className="text-3xl font-serif text-white tracking-tight">¡Solicitud Enviada!</h1>
                     <p className="text-gray-400 text-sm leading-relaxed">
-                        Tu solicitud de revisión profesional ha sido recibida. El equipo de TangoAtlas verificará tu información pronto.
+                        Tu solicitud de revisión profesional ha sido recibida. El equipo de Tango Buddy verificará tu información pronto.
                         Mientras tanto, puedes seguir explorando el Marketplace.
                     </p>
                     <div className="pt-4">
@@ -203,7 +201,7 @@ export default function ProfessionalOnboardingPage() {
                                     <div className="bg-gold/5 border border-gold/10 p-6 rounded-2xl flex gap-4">
                                         <Sparkles className="w-6 h-6 text-gold flex-shrink-0" />
                                         <p className="text-xs text-gold/80 leading-relaxed">
-                                            Una vez verificado, obtendrás el badge oficial de <strong>"Tango Professional"</strong> y tus servicios aparecerán con prioridad en el Marketplace.
+                                            Una vez verificado, obtendrás el badge oficial de <strong>&quot;Tango Professional&quot;</strong> y tus servicios aparecerán con prioridad en el Marketplace.
                                         </p>
                                     </div>
                                 </div>
@@ -223,7 +221,7 @@ export default function ProfessionalOnboardingPage() {
                     </div>
 
                     <p className="text-center text-[10px] text-gray-700 uppercase font-black tracking-widest px-12 leading-relaxed">
-                        TangoAtlas revisa manualmente cada perfil profesional para mantener el estándar de calidad y seguridad.
+                        Tango Buddy revisa manualmente cada perfil profesional para mantener el estándar de calidad y seguridad.
                     </p>
 
                 </div>

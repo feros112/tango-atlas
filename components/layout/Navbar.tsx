@@ -7,6 +7,7 @@ import { LayoutDashboard, User as UserIcon, LogOut, Menu, Briefcase } from "luci
 import { UniversalSearch } from "@/components/search/universal-search";
 import { NotificationCenter } from "@/components/notifications/notification-center";
 import { AnnouncementDisplay } from "@/components/cms/announcement-display";
+import { Logo } from "./Logo";
 
 export function Navbar() {
     const { data: session } = useSession();
@@ -19,9 +20,7 @@ export function Navbar() {
             <div className="container mx-auto px-4 h-16 flex items-center justify-between">
                 <AnnouncementDisplay position="navbar" />
                 {/* Brand */}
-                <Link href="/" className="font-serif text-2xl tracking-tight text-white hover:text-gold transition-colors">
-                    TangoAtlas
-                </Link>
+                <Logo />
 
                 {/* Desktop Navigation */}
                 <div className="hidden md:flex items-center gap-8 flex-1 justify-center max-w-2xl mx-auto">

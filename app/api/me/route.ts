@@ -10,7 +10,12 @@ export async function GET() {
 
     const user = await prisma.user.findUnique({
         where: { email: session.user.email },
-        include: { tangoProfile: true }
+        include: {
+            tangoProfile: true,
+            mobility: true,
+            goals: true,
+            stylesList: true
+        }
     });
 
     return NextResponse.json(user);

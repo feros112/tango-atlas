@@ -43,7 +43,7 @@ export async function POST(req: Request) {
             where: { id: session.user.id },
             data: {
                 // Mark as deleted but don't remove yet
-                email: `deleted_${session.user.id}@tangoatlas.com`,
+                email: `deleted_${session.user.id}@tangobuddy.com`,
                 name: "Deleted User",
                 // In production, you'd add a deletedAt field to track this
             }

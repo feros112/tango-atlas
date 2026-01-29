@@ -1,15 +1,17 @@
-# TangoAtlas Deployment Guide (Hostinger VPS)
+# Tango Buddy Deployment Guide (Hostinger VPS)
 
-This document explains how to deploy TangoAtlas to a Hostinger VPS (or any Ubuntu/Debian server).
+This document explains how to deploy Tango Buddy to a Hostinger VPS (or any Ubuntu/Debian server).
 
 ## 1. Server Preparation
 
 Connect via SSH:
+
 ```bash
 ssh root@your_vps_ip
 ```
 
 Update system and install dependencies:
+
 ```bash
 sudo apt update && sudo apt upgrade -y
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
@@ -23,9 +25,9 @@ sudo npm install -g pm2
 sudo apt install -y postgresql postgresql-contrib
 sudo -i -u postgres psql
 # In psql:
-CREATE DATABASE tango_atlas;
+CREATE DATABASE tango_buddy;
 CREATE USER tango_user WITH PASSWORD 'your_secure_password';
-GRANT ALL PRIVILEGES ON DATABASE tango_atlas TO tango_user;
+GRANT ALL PRIVILEGES ON DATABASE tango_buddy TO tango_user;
 \q
 ```
 
@@ -34,7 +36,7 @@ GRANT ALL PRIVILEGES ON DATABASE tango_atlas TO tango_user;
 ```bash
 cd /var/www
 git clone <your-repo-url>
-cd tango-atlas
+cd tango-buddy
 npm install
 cp .env.example .env
 # Edit .env and add your production credentials
@@ -49,7 +51,7 @@ npx prisma migrate deploy
 npm run build
 
 # Start with PM2
-pm2 start npm --name "tango-atlas" -- start
+pm2 start npm --name "tango-buddy" -- start
 pm2 save
 pm2 startup
 ```

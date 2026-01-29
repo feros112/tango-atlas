@@ -46,6 +46,7 @@ model City {
   tripPlans  TripPlan[]
   venues     Venue[]
   events     Event[]
+  cityInterests UserCityInterest[]
 
   @@index([countryId])
   @@index([name])
@@ -111,6 +112,14 @@ model User {
   announcementsCreated Announcement[]
   settingsUpdated     SiteSettings[]
 
+  reviewsWritten      Review[]
+
+  // --- NEW RELATIONS FOR MATCHING ---
+  mobility            UserMobility?
+  goals               UserGoal[]
+  stylesList          UserStyle[]
+  cityInterests       UserCityInterest[]
+
   @@index([isActive])
   @@map("users")
 }
@@ -169,6 +178,20 @@ model TangoProfile {
   stripeConnectAccountId String? @map("stripe_connect_account_id") // For receiving payments
   updatedAt      DateTime   @default(now()) @updatedAt @map("updated_at")
 
+  // --- NEW TANGO BUDDY FIELDS ---
+  travelScope         String     @default("") @map("travel_scope")     // LOCAL, NATIONAL, INTERNATIONAL
+  travelReasons       String     @default("") @map("travel_reasons")   // SOCIAL, MILOGNAS, CLASSES, FESTIVALS, COMPETITIONS, STAGE
+  frequentCities      String     @default("") @map("frequent_cities")
+
+  pistaCode           String     @default("")                          // CABECEO, LISTEN, ADAPT
+  danceGoals          String     @default("") @map("dance_goals")      // TRAIN, CLASSES, PRACTICE, MILONGAS, VARIED, COMPETE, EXHIBITION, STAGE, THEATER
+  preferredConnections String    @default("") @map("preferred_connections") // TECHNICAL, SOCIAL, GROUP, PRIVATE, CHOREO, SHOW
+  deepInterests       String     @default("") @map("deep_interests")   // MUSICALITY, TECHNIQUE, WALK, IMPROV, CODES, HISTORY, CLASSIC, CONTEMPORARY
+  
+  experienceYears     String?    @map("experience_years") // Store as ranges like "1-3 YEARS"
+  noDatingAgreed      Boolean    @default(false) @map("no_dating_agreed")
+  // ------------------------------
+
   referencesReceived Reference[] @relation("ReceivedReferences")
   referencesGiven    Reference[] @relation("GivenReferences")
 
@@ -194,7 +217,56 @@ model AvailabilitySlot {
 }
 
 // =========================================
-// 5.1) REFERENCIAS / REVIEWS
+// 5.1) MOBILITY, GOALS, STYLES (MATCHING)
+// =========================================
+
+model UserMobility {
+  userId        String   @id @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  willingLocal         Boolean @default(true)  @map("willing_local")
+  willingNational      Boolean @default(false) @map("willing_national")
+  willingInternational Boolean @default(false) @map("willing_international")
+
+  // Privacy
+  tripsVisibleToConnectionsOnly Boolean @default(false) @map("trips_visible_to_connections_only")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("user_mobility")
+}
+
+model UserGoal {
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal      String   // Using String to stay compatible with SQLite enums
+
+  @@id([userId, goal])
+  @@map("user_goals")
+}
+
+model UserStyle {
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  style     String
+
+  @@id([userId, style])
+  @@map("user_styles")
+}
+
+model UserCityInterest {
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cityId    String   @map("city_id")
+  city      City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@id([userId, cityId])
+  @@map("user_city_interests")
+}
+
+// =========================================
+// 5.2) REFERENCIAS / REVIEWS
 // =========================================
 
 model Reference {
@@ -231,8 +303,13 @@ model TripPlan {
   startDate DateTime @map("start_date")
   endDate   DateTime @map("end_date")
   isPublic  Boolean  @default(true) @map("is_public")
+  
+  // New visibility field
+  visibility String  @default("PUBLIC") // PUBLIC, CONNECTIONS_ONLY
+
   createdAt DateTime @default(now()) @map("created_at")
 
+  @@index([cityId, startDate, endDate])
   @@index([userId])
   @@index([startDate, endDate])
   @@map("trip_plans")
@@ -250,6 +327,7 @@ model Connection {
   receiver    User             @relation("Receiver", fields: [receiverId], references: [id], onDelete: Cascade)
   
   status      String   @default("PENDING")
+  message     String?  // Optional intro message
   createdAt   DateTime         @default(now()) @map("created_at")
   respondedAt DateTime?        @map("responded_at")
 
@@ -516,6 +594,7 @@ model Service {
   updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
 
   bookings    Booking[]
+  reviews     Review[]
 
   @@index([userId])
   @@index([category, isActive]) // For marketplace filtering
@@ -532,6 +611,8 @@ model Booking {
   status      String   @default("PENDING")
   scheduledAt DateTime? @map("scheduled_at")
   createdAt   DateTime @default(now()) @map("created_at")
+
+  review      Review?
 
   @@index([serviceId])
   @@index([userId])
@@ -637,5 +718,31 @@ model SiteSettings {
   
   @@index([category])
   @@map("site_settings")
+}
+
+// =========================================
+// 12) REVIEWS (MARKETPLACE)
+// =========================================
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int      // 1-5
+  comment   String?
+  
+  serviceId String   @map("service_id")
+  service   Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  
+  authorId  String   @map("author_id")
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  
+  bookingId String?   @unique @map("booking_id")
+  booking   Booking?  @relation(fields: [bookingId], references: [id]) // Optional, but usually linked
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([serviceId])
+  @@index([authorId])
+  @@map("reviews")
 }
 

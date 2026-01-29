@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Image, Plus, TrendingUp, Eye } from "lucide-react"
+import { Image as ImageIcon, Plus, TrendingUp, Eye } from "lucide-react"
 
 export default function AdminCMSDashboard() {
     return (
@@ -8,7 +8,7 @@ export default function AdminCMSDashboard() {
             {/* Header */}
             <div className="mb-8">
                 <h1 className="text-3xl font-serif text-white mb-2">CMS Dashboard</h1>
-                <p className="text-gray-400">Gestiona el contenido de TangoAtlas sin tocar código</p>
+                <p className="text-gray-400">Gestiona el contenido de Tango Buddy sin tocar código</p>
             </div>
 
             {/* Quick Stats */}
@@ -16,7 +16,7 @@ export default function AdminCMSDashboard() {
                 <div className="bg-secondary/30 border border-white/10 rounded-xl p-6">
                     <div className="flex items-center justify-between mb-4">
                         <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center">
-                            <Image className="w-6 h-6 text-gold" />
+                            <ImageIcon className="w-6 h-6 text-gold" />
                         </div>
                         <span className="text-2xl font-bold text-white">0</span>
                     </div>
@@ -73,7 +73,7 @@ export default function AdminCMSDashboard() {
 
             {/* Getting Started Guide */}
             <div className="mt-8 bg-gradient-to-br from-gold/10 to-burgundy/10 border border-gold/30 rounded-xl p-6">
-                <h2 className="text-xl font-serif text-white mb-3">🎉 Bienvenido al CMS de TangoAtlas</h2>
+                <h2 className="text-xl font-serif text-white mb-3">🎉 Bienvenido al CMS de Tango Buddy</h2>
                 <p className="text-gray-300 mb-4">
                     Ahora puedes gestionar el contenido de tu sitio sin necesidad de tocar código.
                     Comienza creando tu primer banner publicitario.

@@ -21,7 +21,16 @@ export async function GET(req: Request) {
                 ...(role === "customer" ? { userId: session.user.id } : { service: { userId: session.user.id } })
             },
             include: {
-                service: true,
+                review: {
+                    select: { id: true, rating: true }
+                },
+                service: {
+                    include: {
+                        user: {
+                            select: { name: true, image: true, id: true }
+                        }
+                    }
+                },
                 user: {
                     select: {
                         name: true,

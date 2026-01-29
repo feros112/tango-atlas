@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import Link from "next/link"
-import { LayoutDashboard, Image, Megaphone, Settings, Home } from "lucide-react"
+import { LayoutDashboard, Image as ImageIcon, Megaphone, Settings, Home } from "lucide-react"
 
 export default async function AdminCMSLayout({
     children,
@@ -22,7 +22,7 @@ export default async function AdminCMSLayout({
                 <div className="p-6 border-b border-white/10">
                     <Link href="/" className="flex items-center gap-2 text-gold hover:text-gold/80 transition-colors">
                         <Home className="w-5 h-5" />
-                        <span className="font-serif text-xl">TangoAtlas</span>
+                        <span className="font-serif text-xl">Tango Buddy</span>
                     </Link>
                     <p className="text-xs text-gray-500 mt-1">CMS Admin Panel</p>
                 </div>
@@ -42,7 +42,7 @@ export default async function AdminCMSLayout({
                             href="/admin/cms/banners"
                             className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-white/5 hover:text-white transition-colors"
                         >
-                            <Image className="w-5 h-5" />
+                            <ImageIcon className="w-5 h-5" />
                             <span>Banners</span>
                         </Link>
 

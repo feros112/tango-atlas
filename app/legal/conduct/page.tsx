@@ -24,7 +24,7 @@ export default function ConductPage() {
                             Última actualización: Enero 2026
                         </p>
                         <p className="text-gray-400 max-w-2xl mx-auto">
-                            TangoAtlas es una comunidad basada en el respeto, la cultura y la conexión a través del baile.
+                            Tango Buddy es una comunidad basada en el respeto, la cultura y la conexión a través del baile.
                             Este código establece las expectativas para todos los miembros.
                         </p>
                     </div>
@@ -53,7 +53,7 @@ export default function ConductPage() {
                                 <div className="bg-white/5 border border-white/5 rounded-xl p-4">
                                     <h3 className="text-gold font-bold mb-2">Consentimiento</h3>
                                     <p className="text-gray-400 text-sm">
-                                        Aceptamos un "no" sin insistencia y respetamos los límites de cada persona.
+                                        Aceptamos un &quot;no&quot; sin insistencia y respetamos los límites de cada persona.
                                     </p>
                                 </div>
                                 <div className="bg-white/5 border border-white/5 rounded-xl p-4">
@@ -67,7 +67,7 @@ export default function ConductPage() {
 
                         <section>
                             <h2 className="text-2xl font-serif text-white mb-4">Comportamiento Esperado</h2>
-                            <p className="text-gray-400 leading-relaxed mb-4">Al usar TangoAtlas, te comprometes a:</p>
+                            <p className="text-gray-400 leading-relaxed mb-4">Al usar Tango Buddy, te comprometes a:</p>
                             <ul className="list-disc list-inside text-gray-400 space-y-2">
                                 <li>Comunicarte de forma educada, clara y respetuosa</li>
                                 <li>Ser honesto en tu perfil y representación personal</li>
@@ -100,7 +100,7 @@ export default function ConductPage() {
                                 <div className="bg-rose-500/5 border border-rose-500/10 rounded-xl p-6">
                                     <h3 className="text-rose-400 font-bold mb-3">❌ Uso Inapropiado de la Plataforma</h3>
                                     <ul className="list-disc list-inside text-gray-400 space-y-1 text-sm">
-                                        <li>Usar TangoAtlas para citas, ligue o encuentros románticos</li>
+                                        <li>Usar Tango Buddy para citas, ligue o encuentros románticos</li>
                                         <li>Insinuaciones sexuales o propuestas inapropiadas</li>
                                         <li>Solicitar información personal sensible (dirección, teléfono) de forma agresiva</li>
                                         <li>Compartir contenido sexual o explícito</li>
@@ -148,7 +148,7 @@ export default function ConductPage() {
                                     <strong className="text-white">Bloquea al usuario</strong> - Puedes bloquear a cualquier usuario desde su perfil
                                 </li>
                                 <li className="leading-relaxed">
-                                    <strong className="text-white">Reporta la conducta</strong> - Usa el botón "Reportar" y proporciona detalles específicos
+                                    <strong className="text-white">Reporta la conducta</strong> - Usa el botón &quot;Reportar&quot; y proporciona detalles específicos
                                 </li>
                                 <li className="leading-relaxed">
                                     <strong className="text-white">Preserva evidencia</strong> - Toma capturas de pantalla si es posible
@@ -249,7 +249,7 @@ export default function ConductPage() {
                                 Si crees que una decisión de moderación fue injusta, puedes apelar enviando un email a:
                             </p>
                             <p className="text-gold">
-                                <a href="mailto:[email protected]" className="hover:underline">[email protected]</a>
+                                <a href="mailto:support@tangobuddy.com" className="hover:underline">support@tangobuddy.com</a>
                             </p>
                             <p className="text-gray-500 text-sm mt-2">
                                 Incluye tu ID de usuario, la fecha de la acción y una explicación detallada.
@@ -264,11 +264,11 @@ export default function ConductPage() {
                             </h2>
                             <p className="text-gray-400 leading-relaxed">
                                 Este código no es solo un conjunto de reglas, es un compromiso compartido para mantener
-                                TangoAtlas como un espacio seguro, respetuoso y culturalmente auténtico.
+                                Tango Buddy como un espacio seguro, respetuoso y culturalmente auténtico.
                                 Cada miembro de la comunidad juega un papel en preservar estos valores.
                             </p>
                             <p className="text-gray-400 leading-relaxed mt-4">
-                                Gracias por ser parte de TangoAtlas y por ayudarnos a construir la mejor comunidad global de tango.
+                                Gracias por ser parte de Tango Buddy y por ayudarnos a construir la mejor comunidad global de tango.
                             </p>
                         </section>
 

@@ -1,6 +1,6 @@
 {
-    "name": "TangoAtlas",
-    "short_name": "TangoAtlas",
+    "name": "Tango Buddy",
+    "short_name": "Tango Buddy",
     "description": "The Global Tango Network",
     "start_url": "/",
     "display": "standalone",

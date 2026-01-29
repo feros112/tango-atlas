@@ -60,16 +60,6 @@ function CheckoutForm({ onSuccess, amount, currency }: { onSuccess: () => void, 
                 <PaymentElement
                     options={{
                         layout: "tabs",
-                        theme: 'night',
-                        variables: {
-                            colorPrimary: '#C5A059',
-                            colorBackground: '#1a1a1a',
-                            colorText: '#ffffff',
-                            colorDanger: '#df1b41',
-                            fontFamily: 'Instrument Serif, serif',
-                            spacingUnit: '4px',
-                            borderRadius: '8px',
-                        }
                     }}
                 />
             </div>
@@ -90,7 +80,7 @@ function CheckoutForm({ onSuccess, amount, currency }: { onSuccess: () => void, 
             </Button>
 
             <p className="text-[10px] text-center text-gray-500">
-                Pagos seguros procesados por Stripe. TangoAtlas no almacena tu información financiera.
+                Pagos seguros procesados por Stripe. Tango Buddy no almacena tu información financiera.
             </p>
         </form>
     )
@@ -105,7 +95,24 @@ export function PaymentModal({ clientSecret, isOpen, onClose, onSuccess, amount,
                 </DialogHeader>
 
                 {clientSecret && (
-                    <Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: 'night' } }}>
+                    <Elements
+                        stripe={stripePromise}
+                        options={{
+                            clientSecret,
+                            appearance: {
+                                theme: 'night',
+                                variables: {
+                                    colorPrimary: '#C5A059',
+                                    colorBackground: '#1a1a1a',
+                                    colorText: '#ffffff',
+                                    colorDanger: '#df1b41',
+                                    fontFamily: 'serif', // Fallback as custom fonts need more config in Stripe
+                                    spacingUnit: '4px',
+                                    borderRadius: '8px',
+                                }
+                            }
+                        }}
+                    >
                         <CheckoutForm onSuccess={onSuccess} amount={amount} currency={currency} />
                     </Elements>
                 )}

@@ -18,7 +18,7 @@ export async function GET(req: Request) {
 
     const events = await prisma.event.findMany({
         where: {
-            status: "PUBLISHED",
+            status: "APPROVED",
             ...(cityId ? { cityId } : {})
         },
         include: {
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
 
         return NextResponse.json(event);
 
-    } catch (e: any) {
+    } catch (e: unknown) {
         if (e instanceof z.ZodError) return NextResponse.json({ error: e.issues[0].message }, { status: 400 });
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
     }

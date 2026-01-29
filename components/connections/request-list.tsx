@@ -6,35 +6,48 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Loader2, Check, X, User, Star } from "lucide-react"
 
+import Image from "next/image"
+
 interface RequestListProps {
     setPendingCount: (count: number) => void
 }
 
+interface ConnectionRequest {
+    id: string;
+    message?: string;
+    requester: {
+        id: string;
+        name: string;
+        image: string | null;
+        tangoProfile?: {
+            iAm: string;
+            level: string;
+        };
+    };
+}
+
 export function RequestList({ setPendingCount }: RequestListProps) {
-    const [requests, setRequests] = useState<any[]>([])
+    const [requests, setRequests] = useState<ConnectionRequest[]>([])
     const [loading, setLoading] = useState(true)
     const [processingId, setProcessingId] = useState<string | null>(null)
 
-    const fetchRequests = async () => {
-        try {
-            const res = await fetch("/api/connections?status=PENDING")
-            const data = await res.json()
-            // Only show requests where I am the receiver
-            // (The API currently returns both, we need to filter or update API)
-            // For now filtering in client
-            const inbound = data.filter((c: any) => c.status === "PENDING") // This depends on API logic
-            setRequests(data)
-            setPendingCount(data.length)
-        } catch (err) {
-            console.error(err)
-        } finally {
-            setLoading(false)
-        }
-    }
-
     useEffect(() => {
+        const fetchRequests = async () => {
+            try {
+                const res = await fetch("/api/connections?status=PENDING")
+                if (res.ok) {
+                    const data = await res.json()
+                    setRequests(data)
+                    setPendingCount(data.length)
+                }
+            } catch (err) {
+                console.error(err)
+            } finally {
+                setLoading(false)
+            }
+        }
         fetchRequests()
-    }, [])
+    }, [setPendingCount])
 
     const handleAction = async (id: string, action: "ACCEPT" | "REJECT") => {
         setProcessingId(id)
@@ -79,7 +92,13 @@ export function RequestList({ setPendingCount }: RequestListProps) {
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-full overflow-hidden bg-neutral-800 border border-white/10 shrink-0">
                                 {req.requester.image ? (
-                                    <img src={req.requester.image} alt="" className="w-full h-full object-cover" />
+                                    <Image
+                                        src={req.requester.image}
+                                        alt={req.requester.name}
+                                        width={48}
+                                        height={48}
+                                        className="w-full h-full object-cover"
+                                    />
                                 ) : (
                                     <div className="w-full h-full flex items-center justify-center">
                                         <User className="w-6 h-6 text-gray-700" />
@@ -90,10 +109,15 @@ export function RequestList({ setPendingCount }: RequestListProps) {
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2">
                                     <span className="text-white font-medium truncate">{req.requester.name}</span>
-                                    <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-white/10">{req.requester.tangoProfile.iAm}</Badge>
+                                    <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-white/10">{req.requester.tangoProfile?.iAm}</Badge>
                                 </div>
+                                {req.message && (
+                                    <p className="text-xs text-gray-300 mt-1 italic line-clamp-2">
+                                        &ldquo;{req.message}&rdquo;
+                                    </p>
+                                )}
                                 <p className="text-[10px] text-gray-500 mt-1 flex items-center gap-1">
-                                    <Star className="w-3 h-3 text-gold" /> Ambos son {req.requester.tangoProfile.level}
+                                    <Star className="w-3 h-3 text-gold" /> Ambos son {req.requester.tangoProfile?.level}
                                 </p>
                             </div>
 

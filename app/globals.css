@@ -1,85 +1,113 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@theme {
+  --color-dash-bg: #0d0d0f;
+  --color-card-bg: #151518;
+  --color-sidebar-bg: #111114;
+  --color-gold: #c5a059;
+  --color-burgundy: #a41c1c;
+  --color-threat-red: #ff3b30;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
-
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-destructive: var(--destructive);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  /* TangoAtlas Custom Tokens */
-  --color-gold: var(--gold);
-  --color-charcoal: var(--charcoal);
-  --color-burgundy: var(--burgundy);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-}
-
-:root {
-  --radius: 0.5rem;
-
-  /* Brand Colors */
-  --gold: #C5A059;
-  --charcoal: #121212;
-  --burgundy: #5D001E;
-
-  /* Force Dark Mode aesthetic by default as per Branding */
-  --background: var(--charcoal);
-  --foreground: #E0E0E0;
-  /* Off-white */
-
-  --card: #1A1A1A;
-  --card-foreground: #FFFFFF;
-
-  --popover: #1A1A1A;
-  --popover-foreground: #FFFFFF;
-
-  --primary: var(--burgundy);
-  --primary-foreground: #FFFFFF;
-
-  --secondary: #2C2C2C;
-  /* Deep Grey */
-  --secondary-foreground: #FFFFFF;
-
-  --muted: #1E1E1E;
-  --muted-foreground: #A0A0A0;
-
-  --accent: var(--gold);
-  --accent-foreground: #000000;
-
-  --destructive: #7F1D1D;
-  --border: #2C2C2C;
-  --input: #2C2C2C;
-  --ring: var(--gold);
-}
-
-/* Optional Light Mode (Future Support, currently matching Dark for identity) */
-.light {
-  /* ... potentially inverted colors if needed later */
+  --font-sans: var(--font-inter);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  body {
+    @apply bg-dash-bg text-white antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-sidebar {
+    @apply bg-sidebar-bg border-r border-white/5;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  .sidebar-link {
+    @apply flex items-center gap-4 px-6 py-4 text-gray-400 hover:text-white transition-all relative border-l-2 border-transparent;
+  }
+
+  .sidebar-link.active {
+    @apply text-white bg-gradient-to-r from-gold/10 to-transparent border-gold;
+    box-shadow: inset 4px 0 15px -5px rgba(197, 160, 89, 0.3);
+  }
+
+  .dash-card {
+    @apply bg-card-bg border border-white/5 rounded-[24px] relative overflow-hidden;
+  }
+
+  .hud-card {
+    @apply bg-[#111114]/90 backdrop-blur-2xl border border-white/5 rounded-2xl relative overflow-hidden transition-all duration-500 hover:border-gold/20;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+  }
+
+  .threat-red-glow {
+    box-shadow: 0 0 25px rgba(255, 59, 48, 0.15);
+    border: 1px solid rgba(255, 59, 48, 0.2);
+  }
+
+  .text-luxury {
+    background: linear-gradient(to right, #c5a059, #f7e7bc, #c5a059);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 0% center;
+    }
+
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  .chart-bar {
+    @apply flex-1 rounded-sm opacity-40 transition-all duration-500 hover:opacity-100;
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background: linear-gradient(0deg, rgba(197, 160, 89, 0) 0%, rgba(197, 160, 89, 0.05) 50%, rgba(197, 160, 89, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% {
+      bottom: 100%;
+    }
+
+    100% {
+      bottom: -120px;
+    }
+  }
+
+  .glow-red {
+    filter: drop-shadow(0 0 8px rgba(255, 59, 48, 0.6));
+  }
+
+  .glow-gold {
+    filter: drop-shadow(0 0 8px rgba(197, 160, 89, 0.4));
+  }
+
+  /* Custom Scrollbar for HUD */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-gold/30 transition-colors;
   }
 }

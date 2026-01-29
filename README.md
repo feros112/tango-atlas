@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🦅 Tango Buddy
 
-## Getting Started
+Tango Buddy is a premium digital platform designed specifically for the global Argentine Tango community. It facilitates authentic connections between dancers, event discovery, and a professional marketplace.
+
+## 🎭 The Philosophy Behind the Name
+
+The name **"Tango Buddy"** is deeply rooted in the culture of social dance:
+
+- **The Dance Partner:** Refers to a reliable partner for practicing or attending milongas (social dances), emphasizing connection, mutual respect, and a shared passion for tango without necessarily implying romance.
+- **Idiomatic Meaning:** Inspired by the phrase "it takes two to tango," it highlights that every interaction, practice, or social dance is a mutual responsibility and a shared journey.
+- **Mission:** To be the ultimate companion for every tanguero/a, providing the digital infrastructure to keep the embrace alive across the world.
+
+---
+
+## 🚀 Getting Started
 
 First, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** [Next.js](https://nextjs.org) (App Router)
+- **Database:** Prisma with SQLite (Dev) / PostgreSQL (Prod)
+- **Styling:** Vanilla CSS (Luxe Design System)
+- **Auth:** NextAuth.js
+- **Payments:** Stripe
 
-## Learn More
+## 📖 Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Refer to [DEPLOYMENT.md](./DEPLOYMENT.md) for instructions on how to deploy to a VPS using Nginx and PM2.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Powered by Iwebolutions LUXE Ecosystem*

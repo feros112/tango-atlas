@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "./Logo";
 
 export function Footer() {
     return (
@@ -7,13 +8,13 @@ export function Footer() {
 
                 {/* Brand */}
                 <div className="col-span-1 md:col-span-1">
-                    <h3 className="font-serif text-white text-lg mb-4">TangoAtlas</h3>
+                    <Logo />
                     <p className="text-sm text-gray-500 mb-4">
                         The Global Tango Network. <br />
                         Hecho con respeto por la tradición.
                     </p>
                     <span className="text-xs text-gray-600 block">
-                        © {new Date().getFullYear()} TangoAtlas
+                        © {new Date().getFullYear()} Tango Buddy
                     </span>
                 </div>
 
@@ -34,6 +35,7 @@ export function Footer() {
                         <li><Link href="/legal/terms" className="hover:text-gold transition-colors">Términos de Servicio</Link></li>
                         <li><Link href="/legal/privacy" className="hover:text-gold transition-colors">Privacidad</Link></li>
                         <li><Link href="/legal/conduct" className="hover:text-gold transition-colors">Código de Conducta</Link></li>
+                        <li><Link href="/legal/no-dating" className="hover:text-gold transition-colors">No Dating Policy</Link></li>
                         <li><Link href="/legal/cookies" className="hover:text-gold transition-colors">Cookies</Link></li>
                     </ul>
                 </div>
@@ -43,13 +45,13 @@ export function Footer() {
                     <h4 className="text-white text-sm font-medium mb-4">Contacto</h4>
                     <ul className="space-y-2 text-sm">
                         <li>
-                            <a href="mailto:hola@tangoatlas.com" className="hover:text-gold transition-colors">
-                                hola@tangoatlas.com
+                            <a href="mailto:hola@tangobuddy.com" className="hover:text-gold transition-colors">
+                                hola@tangobuddy.com
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:support@tangoatlas.com" className="hover:text-gold transition-colors">
-                                support@tangoatlas.com
+                            <a href="mailto:support@tangobuddy.com" className="hover:text-gold transition-colors">
+                                support@tangobuddy.com
                             </a>
                         </li>
                     </ul>

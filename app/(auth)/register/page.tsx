@@ -9,15 +9,16 @@ export default function RegisterPage() {
                 {/* Logo and Home Link */}
                 <Link href="/" className="flex items-center justify-center gap-2 group">
                     <span className="text-3xl font-serif text-gold group-hover:text-gold/80 transition-colors">
-                        TangoAtlas
+                        Tango Buddy
                     </span>
                 </Link>
-
+            </div>
+            <div className="w-full max-w-sm space-y-6">
                 <Card className="mx-auto max-w-sm w-full border-white/5 bg-secondary/10 text-white shadow-2xl">
                     <CardHeader>
-                        <CardTitle className="text-2xl font-serif text-center">Únete a TangoAtlas</CardTitle>
+                        <CardTitle className="text-2xl font-serif text-center">Bienvenido a TangoBuddy</CardTitle>
                         <CardDescription className="text-center text-gray-400">
-                            Crea una cuenta para conectar con la comunidad
+                            Tu perfil está pensado para bailar, aprender y compartir pista.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>

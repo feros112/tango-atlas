@@ -5,7 +5,6 @@ import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Check, Gem, ShieldCheck, Sparkles, Zap, Users, BarChart3, Star, Globe, Heart, Loader2 } from "lucide-react"
-import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { useState } from "react"
 import { useToast } from "@/components/ui/toast-provider"
@@ -58,7 +57,7 @@ export default function PricingPage() {
                     </h1>
                     <div className="space-y-3">
                         <p className="text-xl text-gray-400 font-light">
-                            TangoAtlas es <span className="text-gold font-medium">gratuito para bailar</span>.
+                            Tango Buddy es <span className="text-gold font-medium">gratuito para bailar</span>.
                         </p>
                         <p className="text-gray-500 max-w-2xl mx-auto">
                             Los planes PRO existen para quienes viajan más, organizan más o necesitan más visibilidad.
@@ -246,7 +245,7 @@ export default function PricingPage() {
                 {/* Cultural Note */}
                 <div className="max-w-2xl mx-auto bg-white/5 border border-white/5 rounded-2xl p-8 text-center space-y-3">
                     <p className="text-sm text-gray-400 italic">
-                        &quot;TangoAtlas no vende encuentros románticos.<br />
+                        &quot;Tango Buddy no vende encuentros románticos.<br />
                         Vendemos organización, visibilidad y comunidad.&quot;
                     </p>
                     <p className="text-xs text-gray-600">
@@ -257,7 +256,7 @@ export default function PricingPage() {
                 {/* FAQ / Trust Section */}
                 <div className="mt-16 text-center space-y-4">
                     <p className="text-gray-600 text-sm">
-                        ¿Preguntas sobre planes? Escríbenos a <span className="text-gold">premium@tangoatlas.com</span>
+                        ¿Preguntas sobre planes? Escríbenos a <span className="text-gold">support@tangobuddy.com</span>
                     </p>
                     <div className="flex items-center justify-center gap-6 text-xs text-gray-700">
                         <Link href="/legal/terms" className="hover:text-gold transition-colors">Términos de Servicio</Link>

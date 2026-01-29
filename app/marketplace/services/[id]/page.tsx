@@ -14,7 +14,8 @@ import {
     GraduationCap,
     Loader2,
     CheckCircle2,
-    ArrowRight
+    ArrowRight,
+    Star
 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -112,6 +113,16 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
         showToast("success", "¡Pago exitoso y reserva confirmada!")
     }
 
+    const getReviews = () => {
+        if (!service?.reviews) return { count: 0, average: 0, items: [] }
+        const items = service.reviews
+        const count = items.length
+        const total = items.reduce((acc: number, r: any) => acc + r.rating, 0)
+        return { count, average: count ? (total / count).toFixed(1) : 0, items }
+    }
+
+    const { count: reviewCount, average: averageRating, items: reviews } = getReviews()
+
     if (loading) {
         return (
             <div className="min-h-screen bg-charcoal flex items-center justify-center">
@@ -147,9 +158,16 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
                         <div className="lg:col-span-2 space-y-8">
                             <div className="space-y-6">
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-wrap items-center gap-3">
                                     <Badge variant="gold" className="uppercase text-[10px] tracking-widest px-3 py-1">{service.category}</Badge>
                                     {provider.subscriptionTier === "PRO" && <Badge className="bg-gold text-charcoal border-none uppercase text-[10px] font-black px-3 py-1 tracking-tighter">PRO</Badge>}
+                                    {reviewCount > 0 && (
+                                        <div className="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-full border border-white/10">
+                                            <Star className="w-3 h-3 fill-gold text-gold" />
+                                            <span className="text-xs font-bold text-white">{averageRating}</span>
+                                            <span className="text-[10px] text-gray-400">({reviewCount})</span>
+                                        </div>
+                                    )}
                                 </div>
                                 <h1 className="text-4xl md:text-5xl font-serif text-white leading-tight">{service.title}</h1>
                                 <div className="flex items-center gap-4 py-4 border-y border-white/5">
@@ -189,6 +207,50 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                                         <span className="text-sm text-white">Consulte con el profesional</span>
                                     </div>
                                 </div>
+                            </div>
+
+                            {/* REVIEWS SECTION */}
+                            <div className="pt-8 border-t border-white/5">
+                                <h3 className="text-lg font-serif text-white mb-6 flex items-center gap-2">
+                                    Reseñas <span className="text-gray-500 text-sm font-sans">({reviewCount})</span>
+                                </h3>
+
+                                {reviewCount === 0 ? (
+                                    <div className="bg-white/5 rounded-xl p-6 text-center border border-white/5">
+                                        <p className="text-gray-500 text-sm">Este servicio aún no tiene reseñas.</p>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {reviews.map((review: any) => (
+                                            <div key={review.id} className="bg-secondary/5 rounded-xl p-4 border border-white/5">
+                                                <div className="flex justify-between items-start mb-2">
+                                                    <div className="flex items-center gap-2">
+                                                        <div className="w-8 h-8 rounded-full bg-charcoal overflow-hidden">
+                                                            {review.author.image ? (
+                                                                <img src={review.author.image} className="w-full h-full object-cover" />
+                                                            ) : (
+                                                                <div className="w-full h-full flex items-center justify-center bg-gray-700 text-xs">?</div>
+                                                            )}
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm font-bold text-white">{review.author.name}</p>
+                                                            <p className="text-[10px] text-gray-500">{new Date(review.createdAt).toLocaleDateString()}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex gap-0.5">
+                                                        {[...Array(5)].map((_, i) => (
+                                                            <Star
+                                                                key={i}
+                                                                className={`w-3 h-3 ${i < review.rating ? "fill-gold text-gold" : "text-gray-700"}`}
+                                                            />
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                                <p className="text-gray-300 text-sm leading-relaxed">{review.comment}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         </div>
 
